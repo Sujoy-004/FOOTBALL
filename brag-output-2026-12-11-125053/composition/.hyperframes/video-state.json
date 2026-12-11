@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "historyId": "50076267-bec3-4d9c-a6c8-f62d6258f001",
+  "currentRevision": "5e4f1c68-74f5-489f-be94-80c96799a274",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "41f39587f3f57f27b0752585b841600d7536c80ec39fe29d3c5bd2c051fe8d00",
+      "content": "C:\\Users\\KIIT\\.cache\\hyperframes\\history\\50076267-bec3-4d9c-a6c8-f62d6258f001\\blobs\\41\\41f39587f3f57f27b0752585b841600d7536c80ec39fe29d3c5bd2c051fe8d00"
+    },
+    "CLAUDE.md": {
+      "hash": "a51de3a9cf393a2a2b9b1912982cca014ca8f01a6e957fdb073ef1c2a9ade812",
+      "content": "C:\\Users\\KIIT\\.cache\\hyperframes\\history\\50076267-bec3-4d9c-a6c8-f62d6258f001\\blobs\\a5\\a51de3a9cf393a2a2b9b1912982cca014ca8f01a6e957fdb073ef1c2a9ade812"
+    },
+    "assets/bell.ogg": {
+      "hash": "94b8bb5f2d43ab65e4bcc32b28562416e9bc2c51d9fd4be1e333660ee52f977f",
+      "content": "C:\\Users\\KIIT\\.cache\\hyperframes\\history\\50076267-bec3-4d9c-a6c8-f62d6258f001\\blobs\\94\\94b8bb5f2d43ab65e4bcc32b28562416e9bc2c51d9fd4be1e333660ee52f977f"
+    },
+    "assets/click_001.ogg": {
+      "hash": "ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9",
+      "content": "C:\\Users\\KIIT\\.cache\\hyperframes\\history\\50076267-bec3-4d9c-a6c8-f62d6258f001\\blobs\\cc\\ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9"
+    },
+    "assets/drop_001.ogg": {
+      "hash": "692ee3a6f1821402ca649ff735bee9591dc4846c8098fc7d6a90fd15fa57c1af",
+      "content": "C:\\Users\\KIIT\\.cache\\hyperframes\\history\\50076267-bec3-4d9c-a6c8-f62d6258f001\\blobs\\69\\692ee3a6f1821402ca649ff735bee9591dc4846c8098fc7d6a90fd15fa57c1af"
+    },
+    "assets/fonts/jetbrainsmono-500.woff2": {
+      "hash": "cb182feeed4d798ff6961d3c79f7026279448fca0676438aaecb21f3fc39553a",
+      "content": "C:\\Users\\KIIT\\.cache\\hyperframes\\history\\50076267-bec3-4d9c-a6c8-f62d6258f001\\blobs\\cb\\cb182feeed4d798ff6961d3c79f7026279448fca0676438aaecb21f3fc39553a"
+    },
+    "assets/fonts/jetbrainsmono-700.woff2": {
+      "hash": "d0d4e818808f2a0ba39b2b09d1989366f63494e295f003c7ef436697378507e8",
+      "content": "C:\\Users\\KIIT\\.cache\\hyperframes\\history\\50076267-bec3-4d9c-a6c8-f62d6258f001\\blobs\\d0\\d0d4e818808f2a0ba39b2b09d1989366f63494e295f003c7ef436697378507e8"
+    },
+    "assets/fonts/manrope-500.woff2": {
+      "hash": "19874318747181a650eda439c37955220b849d9c4797c9e0718ee67d4bf929bc",
+      "content": "C:\\Users\\KIIT\\.cache\\hyperframes\\history\\50076267-bec3-4d9c-a6c8-f62d6258f001\\blobs\\19\\19874318747181a650eda439c37955220b849d9c4797c9e0718ee67d4bf929bc"
+    },
+    "assets/fonts/manrope-700.woff2": {
+      "hash": "d2a12c85a831e4b5db341767d0347fa3d1361d22a1fcb3e361a16b6c90080f71",
+      "content": "C:\\Users\\KIIT\\.cache\\hyperframes\\history\\50076267-bec3-4d9c-a6c8-f62d6258f001\\blobs\\d2\\d2a12c85a831e4b5db341767d0347fa3d1361d22a1fcb3e361a16b6c90080f71"
+    },
+    "assets/fonts/sora-latin.woff2": {
+      "hash": "3902474d3ece89c8580d5ef3325cf58753e6e45a86f9957b4dacc4fce2e7fde1",
+      "content": "C:\\Users\\KIIT\\.cache\\hyperframes\\history\\50076267-bec3-4d9c-a6c8-f62d6258f001\\blobs\\39\\3902474d3ece89c8580d5ef3325cf58753e6e45a86f9957b4dacc4fce2e7fde1"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "C:\\Users\\KIIT\\.cache\\hyperframes\\history\\50076267-bec3-4d9c-a6c8-f62d6258f001\\blobs\\53\\53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "2a71f609f83553cd93019b4be493eb3c43c9582432ae12120706fce67b543a6d",
+      "content": "C:\\Users\\KIIT\\.cache\\hyperframes\\history\\50076267-bec3-4d9c-a6c8-f62d6258f001\\blobs\\2a\\2a71f609f83553cd93019b4be493eb3c43c9582432ae12120706fce67b543a6d"
+    },
+    "meta.json": {
+      "hash": "ad4611233459b2ec3a9c2d89bada5e8ec65a2fec2b424a08c7cb74ef155e04f3",
+      "content": "C:\\Users\\KIIT\\.cache\\hyperframes\\history\\50076267-bec3-4d9c-a6c8-f62d6258f001\\blobs\\ad\\ad4611233459b2ec3a9c2d89bada5e8ec65a2fec2b424a08c7cb74ef155e04f3"
+    },
+    "package.json": {
+      "hash": "cb65f8a8a784ab56c2d89f09354ac2a20f00700634f1b55937640916191b6dab",
+      "content": "C:\\Users\\KIIT\\.cache\\hyperframes\\history\\50076267-bec3-4d9c-a6c8-f62d6258f001\\blobs\\cb\\cb65f8a8a784ab56c2d89f09354ac2a20f00700634f1b55937640916191b6dab"
+    },
+    "assets/music.mp3": {
+      "hash": "5888d4bd2ba0119b87a94e502ae2cc401c08192945cc5e5c2f8e8a33aa47a0a1",
+      "content": "C:\\Users\\KIIT\\.cache\\hyperframes\\history\\50076267-bec3-4d9c-a6c8-f62d6258f001\\blobs\\58\\5888d4bd2ba0119b87a94e502ae2cc401c08192945cc5e5c2f8e8a33aa47a0a1"
+    }
+  },
+  "revisions": {
+    "5e4f1c68-74f5-489f-be94-80c96799a274": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796974121309,
+      "endedAt": 1796974121311,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\KIIT\\.cache\\hyperframes\\history\\50076267-bec3-4d9c-a6c8-f62d6258f001\\blobs\\10\\106454746234938903100a987a1c558cc1f2cfa001032e2d91220ca6abde6776",
+          "after": "C:\\Users\\KIIT\\.cache\\hyperframes\\history\\50076267-bec3-4d9c-a6c8-f62d6258f001\\blobs\\2a\\2a71f609f83553cd93019b4be493eb3c43c9582432ae12120706fce67b543a6d"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "5e4f1c68-74f5-489f-be94-80c96799a274",
+      "id": "901599df-a24b-41c5-b15a-4df33c4e9009"
+    },
+    "revisions": {
+      "5e4f1c68-74f5-489f-be94-80c96799a274": [
+        {
+          "id": "901599df-a24b-41c5-b15a-4df33c4e9009",
+          "scope": "project",
+          "report": "C:\\Users\\KIIT\\Documents\\projects\\FOOTBALL\\brag-output-2026-12-11-125053\\composition\\.hyperframes\\artifacts\\checks\\901599df-a24b-41c5-b15a-4df33c4e9009.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796974134257,
+          "contentHash": "20202dd16e9537cd252d84f563d254b180051be686e459432cef7d02dc84f019",
+          "revision": "5e4f1c68-74f5-489f-be94-80c96799a274",
+          "inputFingerprint": "399eff07bcad2a972bff694e0b3927d3d1b6185781800c17da5b98bfcdb2dd42",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "e3e13db7-93c7-46d6-946d-94ff626fa7c2",
+        "scope": "project",
+        "report": "C:\\Users\\KIIT\\Documents\\projects\\FOOTBALL\\brag-output-2026-12-11-125053\\composition\\.hyperframes\\artifacts\\checks\\e3e13db7-93c7-46d6-946d-94ff626fa7c2.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796974099006,
+        "contentHash": "0757e1885cd7bd50f0c1fc4b062fd1214fd0435294c2ef1dffa1cacf709baba8",
+        "revision": null,
+        "inputFingerprint": "d964784b5f33a4abbe225e24cec183a7c474aa15584c19d2d0dd91bb6f9eb07d",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "adf150c3-25bf-4a36-9e69-fbe36309aa3e",
+      "completedAt": 1796974226123,
+      "output": "C:\\Users\\KIIT\\Documents\\projects\\FOOTBALL\\brag-output-2026-12-11-125053\\brag.mp4",
+      "status": "completed",
+      "revision": "5e4f1c68-74f5-489f-be94-80c96799a274"
+    },
+    "retainedRevisions": [
+      "5e4f1c68-74f5-489f-be94-80c96799a274"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

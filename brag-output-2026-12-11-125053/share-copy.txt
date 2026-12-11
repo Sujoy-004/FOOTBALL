@@ -1,0 +1,3 @@
+We built FOOTBALL: it simulates up to 1,000,000 futures across the World Cup, Champions League & LaLiga — but real results stay immutable facts, never resampled. A million futures. Zero fabricated facts.
+
+#FOOTBALL #WorldCup2026 #ChampionsLeague #LaLiga #MonteCarlo

@@ -10,6 +10,8 @@ A shared football prediction and Monte Carlo simulation engine with competition-
 
 ![FOOTBALL Platform Demonstration](assets/demo/football-demo.gif)
 
+<video src="brag-output-2026-12-11-125053/brag.mp4" controls muted playsinline width="100%"></video>
+
 **Live Application:** [https://football.iamsujoy004.workers.dev](https://football.iamsujoy004.workers.dev) · **Edge Mirror:** [https://football.pages.dev](https://football.pages.dev) · **Quick Start:** [Setup](#setup)
 
 ## What it does
