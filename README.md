@@ -8,8 +8,6 @@
 
 A shared football prediction and Monte Carlo simulation engine with competition-specific brains — **World Cup 2026**, **UEFA Champions League 2026/27** (the active default, draw-derived; the 2025/26 season remains selectable as completed history), and **LaLiga EA Sports 2026/27** — where real played matches are immutable facts and every simulated outcome carries explicit mathematical provenance.
 
-![FOOTBALL Platform Demonstration](assets/demo/football-demo.gif)
-
 <video src="brag-output-2026-12-11-125053/brag.mp4" controls muted playsinline width="100%"></video>
 
 **Live Application:** [https://football.iamsujoy004.workers.dev](https://football.iamsujoy004.workers.dev) · **Edge Mirror:** [https://football.pages.dev](https://football.pages.dev) · **Quick Start:** [Setup](#setup)
