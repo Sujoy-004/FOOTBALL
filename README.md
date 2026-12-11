@@ -8,7 +8,7 @@
 
 A shared football prediction and Monte Carlo simulation engine with competition-specific brains — **World Cup 2026**, **UEFA Champions League 2026/27** (the active default, draw-derived; the 2025/26 season remains selectable as completed history), and **LaLiga EA Sports 2026/27** — where real played matches are immutable facts and every simulated outcome carries explicit mathematical provenance.
 
-<video src="brag-output-2026-12-11-125053/brag.mp4" poster="brag-output-2026-12-11-125053/brag.jpg" autoplay loop muted playsinline controls width="100%"></video>
+<video src="assets/demo/football-brag.webm" poster="assets/demo/football-brag-poster.jpg" autoplay loop muted playsinline controls width="100%"></video>
 
 **Live Application:** [https://football.iamsujoy004.workers.dev](https://football.iamsujoy004.workers.dev) · **Edge Mirror:** [https://football.pages.dev](https://football.pages.dev) · **Quick Start:** [Setup](#setup)
 
