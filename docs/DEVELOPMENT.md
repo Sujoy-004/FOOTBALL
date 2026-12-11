@@ -8,7 +8,7 @@ This guide covers developer workflows, environment setup, coding conventions, ar
 ## Local Setup
 
 ### 1. Prerequisites
-- **Python**: 3.11 (3.10–3.12 compatible; 3.11 is target runtime and CI standard)
+- **Python**: 3.11.x (pinned `3.11.8` in `.python-version`; CI standard)
 - **Node.js**: 20+ (required for frontend unit tests: `node --test`)
 - **Git**
 
@@ -47,8 +47,8 @@ cp .env.example .env
 
 Key environment toggles during development:
 - `FOOTBALL_SNAPSHOT=1`: Forces offline mode. All network fetch wrappers self-gate, making zero external API calls and serving stored snapshots.
-- `FOOTBALL_PRELOAD_ALL=1`: Eagerly refreshes/preloads all registered competition caches at boot (defaults to lazy acquisition per competition).
-- Optional API keys (for live data updates): `FOOTBALL_DATA_ORG_KEY`, `BSD_API_KEY`, `THE_ODDS_API_KEY`. The server runs fully offline without these keys using committed snapshot datasets.
+- `FOOTBALL_PRELOAD_ALL=1`: Eagerly refreshes/preloads all registered competition caches at boot. `python -m web.server` sets this by default unless `--no-preload` is passed; uvicorn boots lazy. See [CONFIGURATION.md](CONFIGURATION.md).
+- Optional API keys (for live data updates): `FOOTBALL_DATA_ORG_KEY`, `THE_ODDS_API_KEY`. No BSD provider is read by the code (the name remains only in secret-redaction patterns). The server runs fully offline without these keys using committed snapshot datasets.
 
 ### 5. Running the Local Server
 
@@ -124,7 +124,7 @@ The architecture enforces strict unidirectional dependency boundaries:
 ### Provenance & Truthfulness Invariants
 - **Immutable Facts vs Simulated Values**: Played matches are immutable facts (`MatchStatus.PLAYED`). Any simulated match or state must carry `ResultProvenance.SIMULATED`.
 - **No Fabricated Data**: Missing data must never be reported as zeroes or empty tables; use explicit `DataAvailability` semantics (`LIVE`, `SNAPSHOT`, `FALLBACK`, `EMPTY`, `MISSING`).
-- **Boot Safety**: The web server must make **zero** external network calls during lifespan startup. Ingestion is strictly lazy on first request or explicit via `/api/refresh`.
+- **Boot Safety**: Reads never acquire. Ingestion happens only via explicit refresh (see [CONFIGURATION.md](CONFIGURATION.md)), the eager preload, or tests.
 
 ---
 

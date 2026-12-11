@@ -116,10 +116,9 @@ browser primitives injectable for a fake-clock test suite.
 `web/competitions.py`. `CompetitionAdapter` (`:67-116`) exposes `get_status`,
 `simulation_support`, `run_simulation`, and a competition-scoped `refresh`
 garment ("never raises", `:92-116`). `CompetitionRegistry` (`:119-139`) is an
-explicit opt-in list. Lazy competition-scoped acquisition:
-`try_lazy_refresh` fires each competition's provider at most once per
-process on first data request; boot makes zero provider calls
-(`:151-204`). Status contract (`:27-43`) and `simulation_support` shape
+explicit opt-in list. (Historical note superseded by code: reads never
+acquire; ingestion is via explicit `POST /api/refresh` or the
+`FOOTBALL_PRELOAD_ALL=1` preload only — see CONFIGURATION.md.) Status contract (`:27-43`) and `simulation_support` shape
 (`:39-43`) are shared.
 
 ---

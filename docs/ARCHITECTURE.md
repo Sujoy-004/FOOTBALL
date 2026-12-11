@@ -51,9 +51,11 @@ flowchart TD
 
 ## Data acquisition & competition ingestors (Exchange 6)
 
-Acquisition policy: normal `python -m web.server` is fresh-first and
-competition-scoped, but provider calls are lazy — each competition attempts its
-own provider on its first data request (or through the optional eager preload).
+Acquisition policy: reads are pure and never acquire. Provider calls happen
+only through explicit refresh — `POST /api/refresh` per competition, the
+`FOOTBALL_PRELOAD_ALL=1` eager preload (the `python -m web.server` default;
+use `--no-preload` or uvicorn for lazy boot), or a test. See
+[CONFIGURATION.md](CONFIGURATION.md) "Data acquisition modes".
 A failed attempt falls back to the last validated on-disk stores and the UI
 reports FALLBACK/stale state with the error. Explicit offline execution
 (`FOOTBALL_SNAPSHOT=1` or `python -m web.server --offline`) performs zero
@@ -344,16 +346,16 @@ A typical request through the platform follows one of two primary execution path
 
 The core interfaces, data models, and contracts governing the codebase include:
 
-- [`CanonicalMatch`](file:///C:/Users/KIIT0001/Documents/projects/FOOTBALL/football_core/domain.py#L104): Unified representation of a match across all stages and sources, enforcing immutable status (`MatchStatus`) and explicit provenance (`ResultProvenance`).
-- [`MonteCarloEngine`](file:///C:/Users/KIIT0001/Documents/projects/FOOTBALL/football_core/simulation.py#L140): Generic, competition-agnostic Monte Carlo engine executing validated simulation iterations with isolated seeded RNG and declared aggregations.
-- [`SimulationRules`](file:///C:/Users/KIIT0001/Documents/projects/FOOTBALL/football_core/simulation.py#L42): Protocol defining competition-specific tournament logic; requires implementing `simulate_one(context)` and declaring aggregation collectors.
-- [`Signal`](file:///C:/Users/KIIT0001/Documents/projects/FOOTBALL/football_core/signal.py#L34): Protocol defining pluggable match predictor signals (`name`, `predict(match, context) -> SignalOutput`).
-- [`SignalRegistry`](file:///C:/Users/KIIT0001/Documents/projects/FOOTBALL/football_core/signal.py#L60): Registry managing active signals with graceful fallback mechanisms during partial evaluation failures.
-- [`EnsembleEngine`](file:///C:/Users/KIIT0001/Documents/projects/FOOTBALL/football_core/blender.py#L74): Blends probabilities from multiple signals using normalized inverse log-loss weighting.
-- [`CompetitionAdapter`](file:///C:/Users/KIIT0001/Documents/projects/FOOTBALL/web/competitions.py#L74): Boundary abstraction connecting the shared web shell to competition sub-apps, managing status, simulation lifecycle, and scoped refresh hooks.
-- [`SimulationTaskService`](file:///C:/Users/KIIT0001/Documents/projects/FOOTBALL/web/simulation_service.py#L45): Thread lifecycle manager and task registry for asynchronous simulations and calibrations.
-- [`DataProvider`](file:///C:/Users/KIIT0001/Documents/projects/FOOTBALL/football_core/provider.py#L25): Structural protocol for external sports data fetchers providing fixtures and match results.
-- [`OddsProvider`](file:///C:/Users/KIIT0001/Documents/projects/FOOTBALL/football_core/odds.py#L27): Protocol defining live market odds acquisition, devigging, and bookmaker selection.
+- [`CanonicalMatch`](../football_core/domain.py#L104): Unified representation of a match across all stages and sources, enforcing immutable status (`MatchStatus`) and explicit provenance (`ResultProvenance`).
+- [`MonteCarloEngine`](../football_core/simulation.py#L140): Generic, competition-agnostic Monte Carlo engine executing validated simulation iterations with isolated seeded RNG and declared aggregations.
+- [`SimulationRules`](../football_core/simulation.py#L42): Protocol defining competition-specific tournament logic; requires implementing `simulate_one(context)` and declaring aggregation collectors.
+- [`Signal`](../football_core/signal.py#L34): Protocol defining pluggable match predictor signals (`name`, `predict(match, context) -> SignalOutput`).
+- [`SignalRegistry`](../football_core/signal.py#L60): Registry managing active signals with graceful fallback mechanisms during partial evaluation failures.
+- [`EnsembleEngine`](../football_core/blender.py#L74): Blends probabilities from multiple signals using normalized inverse log-loss weighting.
+- [`CompetitionAdapter`](../web/competitions.py#L74): Boundary abstraction connecting the shared web shell to competition sub-apps, managing status, simulation lifecycle, and scoped refresh hooks.
+- [`SimulationTaskService`](../web/simulation_service.py#L45): Thread lifecycle manager and task registry for asynchronous simulations and calibrations.
+- [`DataProvider`](../football_core/provider.py#L25): Structural protocol for external sports data fetchers providing fixtures and match results.
+- [`OddsProvider`](../football_core/odds.py#L27): Protocol defining live market odds acquisition, devigging, and bookmaker selection.
 
 ## Directory structure rationale
 

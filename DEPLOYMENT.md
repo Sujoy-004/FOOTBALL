@@ -2,6 +2,8 @@
 
 Target: **$0/month, zero credit card requirement**, completely free tier architecture.
 
+> **Hostname verification outstanding (Stage B):** this runbook names the Render service `football-api` (`football-api.onrender.com`), while `web/static/config.js` currently points at `football-api-c83v.onrender.com` and the root README lists Cloudflare `workers.dev`/`pages.dev` mirrors. Live reachability of each hostname was **not verified** during documentation work. Maintainer: confirm the single canonical API hostname and align runbook, `config.js`, and README together — do not treat any one value here as confirmed until then.
+
 ---
 
 ## 1. 3-Tier Cloud Architecture Overview

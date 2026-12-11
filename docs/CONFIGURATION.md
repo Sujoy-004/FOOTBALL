@@ -16,7 +16,7 @@ The application reads configuration from environment variables at runtime via `o
 | `ODDS_PROVIDER` | Optional | `auto` | Bookmaker odds provider. Options: `the-odds-api`, `auto`, or `none` (explicitly disables odds enrichment). |
 | `THE_ODDS_API_KEY` | Optional | `""` | API key for The Odds API (`the-odds-api.com`). Required when `ODDS_PROVIDER=the-odds-api` or `auto`. |
 | `FOOTBALL_SNAPSHOT` | Optional | `""` (unset) | Set to `1`, `true`, `yes`, or `on` to force an explicit offline session (zero network calls, serves stored snapshots). |
-| `FOOTBALL_PRELOAD_ALL` | Optional | `""` (unset) | Set to `1` to enable eager preloading/refreshing of all registered competitions during server lifespan boot (default unset is lazy acquisition on first request). |
+| `FOOTBALL_PRELOAD_ALL` | Optional | `""` (unset) | Set to `1` to enable eager preloading/refreshing of all registered competitions during server lifespan boot (unset = no boot preload; `python -m web.server` enables it by default — see Data acquisition modes). |
 | `POLL_INTERVAL` | Optional | `60` | Polling interval in seconds for World Cup live-ingestion background loop. |
 | `FOOTBALL_LIVE` | Optional | `""` (unset) | Safety guard for UCL CLI live-ingestion scripts (`competitions/ucl/main.py`). Must be set to `1` to permit writes into canonical repository data directories. |
 | `DATABASE_URL` | Optional | `""` (unset) | SQLAlchemy database connection string (e.g., `postgresql://...` or `sqlite:///...`). Automatically normalized (Neon pooler host rewrite, sslmode enforcement). Falls back to JSON stores when unset. |
@@ -78,12 +78,13 @@ Example `signal_weights.json` structure (e.g., from `competitions/laliga/config/
 ```json
 {
   "weights": {
-    "refined_elo": 0.40,
-    "market_odds": 0.25,
-    "rolling_form": 0.15,
+    "rolling_form": 0.25,
+    "rest_days": 0.05,
     "squad_value": 0.10,
-    "rest_days": 0.10
-  }
+    "market_odds": 0.30,
+    "refined_elo": 0.30
+  },
+  "normalization_mode": "softmax"
 }
 ```
 
@@ -144,9 +145,10 @@ The application supports multiple execution modes controlled via environment var
 - **Activation**: Set `FOOTBALL_SNAPSHOT=1` (or run with `python -m web.server --offline`).
 - **Behavior**: All external network calls and scrapers self-gate and make zero HTTP requests. The server serves historical snapshot files committed in the repository.
 
-### 2. Lazy Acquisition Mode (Default)
-- **Activation**: Default mode (no extra flags).
-- **Behavior**: Server startup makes zero provider calls. Each competition lazily fetches and refreshes its data on the first incoming request or explicit `POST /api/refresh`.
+### 2. Data acquisition modes (code truth)
+- **Reads never acquire**: a plain data `GET` performs no provider calls. Ingestion happens only via explicit `POST …/api/refresh`, the eager preload, or tests (`web/competitions.py`, `web/server.py`).
+- **Lazy boot**: `uvicorn web.server:asgi_app` (Render) or `python -m web.server --no-preload` — zero provider calls at boot, served from validated stores.
+- **Eager preload (module default)**: `python -m web.server` sets `FOOTBALL_PRELOAD_ALL=1` unless `--no-preload` is passed.
 
 ### 3. Eager Preload Mode
 - **Activation**: Set `FOOTBALL_PRELOAD_ALL=1` (or run `python -m web.server` without `--no-preload`).

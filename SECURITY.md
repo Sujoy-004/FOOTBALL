@@ -18,3 +18,11 @@ Please do not disclose potential security vulnerabilities in public issues, disc
 
 - This project processes external sports data and produces deterministic and Monte Carlo simulation outputs.
 - API keys, credentials, and environment secrets must never appear in repository source code, tests, or build logs.
+
+## Controls in place (verified in `web/security.py`)
+
+- Operator sync and production refresh require `ADMIN_KEY` via the `X-Admin-Key` header (or `admin_key` query parameter), compared in constant time (`hmac.compare_digest`); production refuses when the key is unset or mismatched (HTTP 403).
+- CORS is restricted to configured `ALLOWED_ORIGINS` plus localhost defaults and Cloudflare Pages/Workers origins.
+- Log records, tracebacks, and error payloads are passed through secret redaction; unhandled exceptions return a generic error without tracebacks in production.
+
+These controls are documented as implemented — they are not a security certification and not a claim that the system is free of vulnerabilities.

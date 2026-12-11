@@ -1,331 +1,143 @@
 # FOOTBALL
 
 [![Live Application](https://img.shields.io/badge/Live%20Application-football.iamsujoy004.workers.dev-brightgreen?style=for-the-badge&logo=cloudflare)](https://football.iamsujoy004.workers.dev)
-[![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![Tests Passing](https://img.shields.io/badge/Tests-2%2C339%20Passing-success?style=for-the-badge&logo=pytest&logoColor=white)](#testing)
+[![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/downloads/)
+[![CI](https://img.shields.io/github/actions/workflow/status/Sujoy-004/FOOTBALL/ci.yml?branch=main&logo=github)](https://github.com/Sujoy-004/FOOTBALL/actions)
 [![License MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
-A shared football prediction and Monte Carlo simulation engine with competition-specific brains — **World Cup 2026**, **UEFA Champions League 2026/27** (the active default, draw-derived; the 2025/26 season remains selectable as completed history), and **LaLiga EA Sports 2026/27** — where real played matches are immutable facts and every simulated outcome carries explicit mathematical provenance.
+FOOTBALL simulates up to a million seeded futures of the World Cup, Champions League and LaLiga — while every result that has already happened stays an immutable, never-resampled fact.
 
-![FOOTBALL brag video — a million futures, zero fabricated facts](assets/demo/football-brag.webp)
+Most prediction tools blend what happened with what might happen. FOOTBALL keeps them in separate rooms: played matches are facts, simulated matches are labelled forecasts, and when data is missing it says so. Underneath: a five-signal ensemble, a bivariate Poisson score model, and one generic Monte Carlo engine driving three competition brains.
 
-**Live Application:** [https://football.iamsujoy004.workers.dev](https://football.iamsujoy004.workers.dev) · **Edge Mirror:** [https://football.pages.dev](https://football.pages.dev) · **Quick Start:** [Setup](#setup)
+![FOOTBALL launch film: a million simulated futures against immutable real results](assets/demo/football-brag.webp)
+
+[Watch the launch film (WebM, 877 KB)](assets/demo/football-brag.webm) · [Live application](https://football.iamsujoy004.workers.dev) · [Edge mirror](https://football.pages.dev) · [Documentation](docs/README.md)
+
+> Deployment hostnames are being reconciled — the Render API hostname in `web/static/config.js` and `DEPLOYMENT.md` currently differ. See [DEPLOYMENT.md](DEPLOYMENT.md) before relying on either. Live endpoints were not reverified during this documentation pass.
 
 ## What it does
 
-- **Ingests real football data** from external providers (football-data.org) into per-competition result stores, or runs entirely offline on verified committed snapshots with zero network calls. Bookmaker market odds are enriched separately via the optional `ODDS_PROVIDER` (The Odds API).
-- **Produces match probabilities** from a canonical five-signal ensemble (`refined_elo · market_odds · rolling_form · squad_value · rest_days`) blended by one canonical `EnsembleEngine`, plus a bivariate Poisson score model driven by rating differences.
-- **Simulates tournaments** through a generic Monte Carlo engine. Each competition supplies its own rules (groups, tiebreakers, knockout progression) behind a strict `SimulationRules` boundary; the shared engine owns validation (1..1,000,000 runs), seeded repetition, aggregation, and provenance.
-- **Keeps truth explicit**: played matches are immutable facts that are never sampled; unplayed matches stay unknown until you explicitly request a simulation; simulated output is strictly quarantined from factual data and labeled everywhere it appears.
+- **Simulates tournaments truthfully.** Played matches are substituted verbatim in every iteration — never resampled. Only unresolved outcomes are sampled, and completed competitions answer `not_needed` instead of inventing probabilities.
+- **Predicts matches with five signals** — `refined_elo`, `market_odds`, `rolling_form`, `squad_value`, `rest_days` — blended by one `EnsembleEngine`, with a bivariate Poisson score model driven by rating differences. Missing signals degrade honestly (for example to uniform thirds), never to fabricated values.
+- **Runs seeded Monte Carlo on demand.** User-triggered, asynchronous, 1–1,000,000 runs (rejected, never clamped), each with provenance `{real_results_preserved, simulated_matches_only}` and live progress polling.
+- **Runs fully offline.** Committed snapshots serve every dashboard with zero network calls; live keys are optional.
 
-## Architecture
-
-```mermaid
-flowchart TD
-    subgraph Core ["football_core (Shared Prediction Kernel)"]
-        Kernel["Domain Truth Vocabulary<br/>• MatchStatus &amp; ResultProvenance<br/>• Poisson Match Score Model<br/>• MonteCarloEngine &amp; Match Intelligence"]
-        Signals["5-Signal Ensemble &amp; Blender<br/>• refined_elo · market_odds · rolling_form<br/>• squad_value · rest_days"]
-        Kernel --- Signals
-    end
-
-    Registry["CompetitionRegistry (web/competitions.py)"]
-    Core --> Registry
-
-    subgraph Brains ["Competition Brains (competitions/*)"]
-        WC["World Cup Brain<br/>• 12 Groups &amp; Annex-C Progression<br/>• 32-Team Single Elimination<br/>• SimulationRules Adapter"]
-        UCL["UCL Brain<br/>• 36-Team Swiss League Table<br/>• 10-Step UEFA Tiebreaker Chain<br/>• Playoff &amp; Seeded R16 Bracket"]
-        LaLiga["LaLiga Brain<br/>• 20-Team Double Round-Robin<br/>• Head-to-Head Tiebreaker Adapter<br/>• Title Race &amp; Relegation What-If"]
-    end
-
-    Registry --> WC
-    Registry --> UCL
-    Registry --> LaLiga
-
-    subgraph Web ["Web & Presentation Layer (web/)"]
-        TaskService["SimulationTaskService<br/>(Background Threadpool &amp; Task Registry)"]
-        FastAPI["FastAPI Sub-Apps<br/>(/worldcup, /ucl, /laliga)"]
-        Dashboard["Vanilla-JS Modular Dashboard<br/>(Factual Stores &amp; Quarantined Simulated States)"]
-        TaskService --> FastAPI --> Dashboard
-    end
-
-    WC --> TaskService
-    UCL --> TaskService
-    LaLiga --> TaskService
-```
-
-- **`football_core`** owns reusable football intelligence: the canonical
-  truth vocabulary (`MatchStatus`, `ResultProvenance`,
-  `DataAvailability`), signals and blending, the Poisson model, Elo math,
-  the generic `MonteCarloEngine`, shared match-insight kernels, evaluation
-  metrics, provider protocols, and atomic persistence. It imports nothing
-  from the competition packages or the web layer.
-- **Each competition brain** owns its format: World Cup has 12 groups,
-  third-place qualification via the Annex-C table, and an R32-to-FINAL
-  knockout with a third-place playoff; UCL has a 36-team Swiss league with
-  the ten-step UEFA tiebreaker chain, a playoff round, and a
-  data-driven knockout bracket; LaLiga is a 20-team double round-robin with a
-  table-rules adapter. Each ships a `SimulationRules` adapter that realizes
-  one tournament per call.
-- **The web layer** owns discovery and orchestration only: an explicit
-  `CompetitionRegistry` (the server's mounts derive from it), one
-  `SimulationTaskService` for every background run, canonical lifecycle
-  statuses, and truthful API payloads.
 
 ## Supported competitions
 
-Implemented today:
-
 | Competition | Format | Dashboard |
 |---|---|---|
-| World Cup 2026 | 48 teams, 12 groups, Annex-C third-place routing, R32..FINAL + third-place playoff | `/worldcup` |
-| UEFA Champions League 2026/27 | 36-team Swiss league, draw-derived schedule pending/official enrichment, playoff round, seeded R16 bracket | `/ucl` |
-| LaLiga EA Sports 2026/27 | 20-team double round-robin (380 fixtures, FDO-sourced), top-4 UCL / 5 Europa / 6 Conference / 18–20 relegation, MD6 postponed fixture carried to MD7 | `/laliga` |
+| World Cup 2026 | 48 teams, 12 groups, Annex-C third-place routing, R32 to Final plus third-place playoff | `/worldcup` |
+| UEFA Champions League 2026/27 | 36-team Swiss league (active default; 2025/26 selectable as history), playoff round, seeded R16 | `/ucl` |
+| LaLiga EA Sports 2026/27 | 20-team double round-robin, top-4 Champions League / Europa / Conference / 18–20 relegation | `/laliga` |
 
-The registry/adapter boundary is designed so future competitions (for
-example Serie A) plug in by adding one competition brain and one
-registry entry — no changes to `football_core`.
+Adding a competition means one brain plus one registry entry — no changes to `football_core`. See [Architecture](docs/ARCHITECTURE.md).
 
-## Prediction & signals
+## Quickstart (offline, no keys)
 
-Every match probability comes from the same pipeline: a `PredictionContext`
-(Elo ratings, fixtures, played results) is evaluated by five signals whose
-outputs are blended per outcome by `EnsembleEngine`.
+Prerequisite: Python 3.11.x (`3.11.8` pinned in `.python-version`). From the repository root:
 
-| Signal | Source | Degrades to |
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m web.server --offline
+```
+
+```bash
+python3.11 -m venv .venv && source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m web.server --offline
+```
+
+Then open `http://127.0.0.1:8080` and verify:
+
+```bash
+curl http://127.0.0.1:8080/health
+```
+
+Expected: JSON with `"status": "ok"`, a `database` label (`fallback_json` without `DATABASE_URL`), and per-competition status. Full walkthrough: [Getting started](docs/GETTING-STARTED.md).
+
+## How prediction and simulation work
+
+```mermaid
+flowchart LR
+    A[Played results<br/>immutable facts] --> C[MonteCarloEngine]
+    B[Five-signal ensemble<br/>+ bivariate Poisson] --> C
+    C --> D[Simulated futures<br/>labelled SIMULATION]
+    D --> E[Aggregated probabilities<br/>+ provenance]
+```
+
+- `football_core` owns the truth vocabulary (`MatchStatus`, `ResultProvenance`), signals, blending, Poisson model, and the generic engine. It imports nothing from competitions or web.
+- Each brain in `competitions/` owns one format behind a `SimulationRules` adapter: one call simulates one full tournament.
+- The web layer (`web/`) only discovers, mounts (`/worldcup`, `/ucl`, `/laliga`), and serves. Reads never acquire data; refresh is explicit. Details: [Architecture](docs/ARCHITECTURE.md) · [API](docs/API.md).
+
+### Signals at a glance
+
+| Signal | Source | Missing-data behaviour |
 |---|---|---|
-| `refined_elo` | context Elo ratings self-calculated (seed + local result replay via `football_core.elo_replay`) | 1500 default |
-| `market_odds` | devigged bookmaker odds on ingested events | uniform thirds |
-| `rolling_form` | recent results via a history provider | neutral form |
-| `squad_value` | squad-value JSON (log-ratio transform) | median imputation |
-| `rest_days` | fixture schedule gaps | assumes 7 days |
+| `refined_elo` | Self-calculated Elo (seed + local replay) | 1500 baseline |
+| `market_odds` | De-vigged bookmaker odds | Uniform thirds |
+| `rolling_form` | Recent results | Neutral form |
+| `squad_value` | Squad-value data | Median imputation |
+| `rest_days` | Fixture gaps | Assumes 7 days |
 
-Cache-backed entries honor their own stored draw probability instead of any
-hardcoded constant. Weights resolve as: explicit dict → committed
-`config/signal_weights.json` → uniform fallback. Fitting uses inverse
-multiclass log-loss only; UCL can fit calibrated weights from its results
-history via `POST /ucl/api/calibrate` (output is gitignored runtime state),
-while WC still ships uniform 0.2×5. No accuracy or ML claims are made —
-evaluation metrics (Brier, log-loss, ECE, TRPS) exist but validated skill
-claims do not.
+Weights resolve explicit dict → committed `config/signal_weights.json` → uniform. Fitting is inverse log-loss only. No accuracy or ML skill claims are made — see [Research](docs/RESEARCH.md), including where the market-only baseline wins.
 
-## Simulation
+## Data modes and odds
 
-Simulation is always user-triggered. Nothing runs automatically.
+- **Offline snapshot** (`--offline` / `FOOTBALL_SNAPSHOT=1`): zero network, committed data.
+- **Explicit refresh** (`POST …/api/refresh`): per-competition ingestion from football-data.org. `python -m web.server` preloads at boot by default; `--no-preload` and uvicorn boot lazily. A plain `GET` never fetches.
+- **Honest emptiness**: a provider answering with zero matches for a future season reports `deferred/provider-empty`, not stale — committed fixtures keep serving.
+- **Bookmaker odds** (optional, The Odds API): LaLiga is wired end-to-end; UCL keeps its existing path; the World Cup is odds-free. Odds are de-vigged and freshness-checked pre-kickoff; missing/invalid/stale odds stay labelled `MISSING`/`INVALID`/`STALE` — never fabricated. Full detail: [Configuration](docs/CONFIGURATION.md).
 
-- Real played matches are immutable facts substituted verbatim in every
-  iteration — never resampled, never overwritten.
-- Only genuinely unresolved outcomes are eligible. A completed competition
-  answers `not_needed`; missing required data fails honestly.
-- Run count is validated between **1 and 1,000,000** (rejected, never
-  clamped). Practical defaults: **WC 50,000** (bracket popup presets
-  10K–500K; measured ≈26 s at 50K, ~5.7 s at 10K) and **UCL 5,000**
-  (presets 1K/5K/10K/100K; measured ≈9 s engine time). Defaults were chosen
-  for interactive response time; higher counts are available for deeper
-  runs.
-- An optional seed makes any run exactly reproducible; when omitted the
-  engine generates one and returns it in the run metadata.
-- Runs execute asynchronously with live progress polling and complete with
-  a metadata block: `{status, count, seed, provenance}` where provenance
-  asserts `real_results_preserved` and `simulated_matches_only`.
-- Simulated output lives in separate stores (`sim_cache`,
-  `snapshot.json`) and is rendered under explicit "SIMULATION" labeling;
-  factual requests keep returning factual data afterwards.
+## Performance (dated measurement)
 
-## Data modes
+Measured on a mid-range laptop, single-threaded, engine time unless noted (treat as historical, not a promise):
 
-Normal startup is fresh-first: the server attempts acquisition lazily per competition and falls back to the last validated stores on failure.
-Fallback is reserved for real failures: if the provider answers HTTP 200 but has published zero matches for the active future season (UCL 2026/27), refresh reports `deferred/provider-empty` — not stale — and the committed draw-derived fixtures keep serving.
-`FOOTBALL_DATA_ORG_KEY` is the match data provider credential (`DATA_PROVIDER=football-data`). Bookmaker odds are governed separately by `ODDS_PROVIDER`/`THE_ODDS_API_KEY` (see "Bookmaker odds"). Explicit snapshot/offline mode performs **zero** live requests — including
-Elo lookups, which fall back to UEFA-coefficient-derived ratings for UCL —
-and both dashboards disclose that stored data is being shown. A refresh
-endpoint re-ingests live results into the canonical stores without touching
-simulation state.
+| Competition | Runs | Wall time |
+|---|---:|---|
+| World Cup | 10,000 | ~5.7 s |
+| World Cup | 1,000,000 | ~682 s (~11 min) |
+| UCL | 5,000 (default) | ~9.3 s engine / ~12 s served |
 
-## Bookmaker odds
+UCL top-5 membership was identical between 5,000 and 10,000 runs at fixed seed (max champion-probability delta 0.0047) — a sampling-stability observation, not a convergence proof.
 
-Market odds are a separate, optional enrichment layer — distinct from the
-fixture/result feed:
+## Testing and evaluation honesty
 
-- `DATA_PROVIDER` (football-data) → **fixtures and results**.
-- `ODDS_PROVIDER` (the-odds-api | auto | none) → **bookmaker market
-  odds** (1X2, decimal, vig-removed). Unset keeps each competition's legacy
-  odds behavior; `none` disables odds
-  enrichment explicitly. `auto` precedence is deterministic:
-  **the-odds-api → none**, and the provider that actually supplied
-  odds is reported in every odds summary.
-
-Supported odds providers:
-
-- **The Odds API** (`THE_ODDS_API_KEY`) — live market odds. Sport keys are
-  mapped per competition (LaLiga `soccer_spain_la_liga`, UCL
-  `soccer_uefa_champs_league`, World Cup `soccer_fifa_world_cup`).
-
-Current provider capabilities (verified live):
-
-| Competition | The Odds API odds | Consumption |
-|---|---|---|
-| LaLiga 2026/27 | **available** (real live fixtures mapped 20/20) | wired: The Odds API → canonical mapping → validation → de-vig → runtime odds store → `MarketOddsSignal` → `market_only` strategy |
-| UCL 2026/27 | available in the live feed | **intentionally unchanged** — UCL still uses its existing odds path |
-| World Cup 2026 | returns no usable events | unchanged — remains an odds-free competition |
-
-The odds flow for LaLiga is: provider events → canonical fixture mapping
-(folded team pair + kickoff date + home/away identity; unmatched or
-flipped events are rejected, never guessed) → 1X2 validation → single-book
-vig removal (`football_core.predictors.odds.remove_vig`) → runtime odds
-store → `MarketOddsSignal` → signals blended by the ensemble, with
-`market_only` selectable as an explicit strategy (candidate only — never
-promoted).
-
-**Freshness**: each record tracks `provider_last_update` (the bookmaker's
-own timestamp, distinct from `fetched_at`); both must precede the match
-kickoff. Post-kickoff provider updates are rejected as stale. A never-odds
-match stays `MISSING`, not falsely `STALE`.
-
-**Fallback**: missing, invalid, or stale odds remain honest
-(`MISSING`/`INVALID`/`STALE`, never fabricated 0.0); `market_only` degrades
-to uniform thirds when no valid odds exist; production weights and the rest
-of the pipeline are unchanged.
-
-**Security**: `.env` stays local and gitignored; API keys never appear in
-source, tests, logs, or artifacts; redacted diagnostics only
-(configured/status/counts, never the key).
-
-## Performance
-
-Measured on a mid-range laptop, single-threaded, current code:
-
-| Competition | Count | Wall time | Where |
-|---|---|---|---|
-| World Cup | 10,000 | ~5.7 s | engine |
-| World Cup | 1,000,000 | ~682 s (~11 min) | engine, executed end-to-end |
-| UCL | 5,000 (default) | ~9.3 s engine / ~12 s served | served incl. polling |
-| UCL | 10,000 | ~18.6 s engine / ~20.5 s served | served incl. polling |
-
-Stability observation at fixed seed: UCL top-5 membership and order are
-identical between 5,000 and 10,000 runs (max champion-probability delta
-0.0047). This is a sampling-stability observation, not a convergence proof.
-
-## Setup
-
-```bash
-pip install -r requirements.txt
-
-cp .env.example .env    # optional: FOOTBALL_DATA_ORG_KEY for live fixtures,
-                        # and ODDS_PROVIDER/THE_ODDS_API_KEY for bookmaker odds
-
-python -m web.server    # http://127.0.0.1:8080
-# explicit offline mode: python -m web.server --offline
-
-python -m pytest        # run the test suite
-```
-
-Without API keys the server falls back to validated local data; both dashboards render. Use `--offline` (or `FOOTBALL_SNAPSHOT=1`) when you explicitly require zero network activity.
-
-## Fresh checkout (bootstrap)
-
-The repo commits **seed data only** — no runtime stores. On a fresh clone:
-
-```bash
-# 1. Materialize the UCL runtime stores from tracked bootstraps
-python -m competitions.ucl.backfill        # writes knockout_results.json (KO history)
-python -m competitions.ucl.backfill --league  # writes results.json (league results)
-```
-
-The bootstrap files in `competitions/ucl/data/bootstrap/` are tracked:
-- `2025_26_knockout_results.json` — v1 historical aggregates (git 7cbc0f6)
-- `league_results_2025_26.json` — full 144-match league ledger
-
-The UCL 2026/27 season needs no bootstrap step: the tracked
-`draws/2026_27_league_draw.json` self-materializes into `seasons/` at server
-boot (`web/server.py:_ensure_ucl_default_season`) when no season pointer
-exists, so a fresh clone boots the 2026/27 default with zero manual steps.
-
-Runtime stores (`results.json`, `knockout_results.json`, `snapshot.json`,
-and future `seasons/` directories) are **gitignored** — they are generated
-artifacts, not source of truth. Tests that need complete stores use
-`tests/ucl_bootstrap.make_ucl_runtime_dir(tmp_path)` or the
-`ucl_runtime_dir` pytest fixture in `competitions/ucl/tests/conftest.py`.
-
-## Testing
-
-The test suite covers algorithmic kernels, probabilistic invariant contracts, cross-competition state schemas, and end-to-end browser workflows:
-
-```bash
-# 1. Run complete Python test suite (2,339 tests)
-python -m pytest
-
-# 2. Run in explicit offline snapshot mode
-FOOTBALL_SNAPSHOT=1 python -m pytest
-
-# 3. Run frontend lifecycle & timer unit tests (25 tests)
-node --test web/static/refresh.test.mjs
-
-# 4. Run Playwright headless browser E2E tests (5 tests)
-python -m pytest tests/test_e2e_browser.py
-```
-
-### Verified Suite Results
-
-| Test Layer | Framework | Count | Status | Description |
-|---|---|---|---|---|
-| **Prediction Kernel & Competitions** | pytest | 2,339 | **Passing** | Mathematical contracts, Poisson models, Elo replay, Monte Carlo reproducibility, Swiss tiebreakers, Annex-C logic. |
-| **Frontend Lifecycle & Timers** | node:test | 25 | **Passing** | Document visibility, timer coalescing, tab switching, stale generation tokens, honest UI fallback banners. |
-| **Headless Browser E2E** | Playwright Chromium | 5 | **Passing** | Real browser rendering, tournament switching, multi-view DOM transitions, and simulation reactivity. |
+- Tests: `python -m pytest` and `node --test web/static/refresh.test.mjs`. No pass counts are asserted here; CI is the source of truth. See [Testing](docs/TESTING.md).
+- Evaluation: Brier/log-loss/ECE/RPS metrics exist, and historical evaluations are preserved with their caveats — including market-only beating the ensemble on UCL holdout, LaLiga's 4-signal historical renormalisation, the World Cup verdict **not declared**, and the UCL 2026/27 shadow run at `insufficient_evidence (n=0)`. Synthesis: [Research](docs/RESEARCH.md). **No validated skill claims.**
 
 ## Known limitations
 
-- WC knockout win probabilities use matchup-aware Elo rather than the full
-  ensemble (bracket slots have no team identity until resolved).
-- Mid-tournament WC bracket slot occupants come from a deterministic
-  projection and are not labeled per-node yet.
-- Simulations cannot be cancelled; progress polling is one-shot after a
-  terminal state.
-- UCL Elo with no usable seed falls back to UEFA-coefficient-derived ratings.
-- UCL 2026/27 Elo coverage is measured, not assumed: all 36 draw team ratings
-  are self-calculated at runtime — the committed seed snapshot plus a
-  chronological replay of locally stored played results dated strictly after
-  the seed's as-of (`football_core.elo_replay`). Sessions whose seed cannot
-  resolve every fixture team degrade to the coefficient fallback for the whole
-  set; never a partial mix or a fabricated fill. `competitions/ucl/data/
-  team_aliases.json` and the fixtures' `clubelo_name` fields live on as
-  committed identity data. The UI renders coverage and provenance instead of
-  implying full coverage.
-- No accuracy/skill claims: labeled history is still accumulating.
+- WC knockout probabilities use matchup-aware Elo rather than the full ensemble (bracket slots have no team identity until resolved).
+- Mid-tournament WC bracket occupants come from a deterministic projection, not per-node labels.
+- Simulations cannot be cancelled; polling is one-shot after a terminal state.
+- UCL Elo falls back wholesale to UEFA-coefficient ratings when the seed cannot resolve every fixture team — never a partial mix.
+- Labeled history is still accumulating; see [Research](docs/RESEARCH.md).
 
-## Project structure
+## Documentation map
 
-```text
-football_core/            shared kernel: domain truth model, signals +
-                          ensemble, Poisson model, MonteCarloEngine,
-                          shared insight, Elo infra, generic odds-provider
-                          layer (contract, The Odds API adapter,
-                          acquisition core), providers, persistence
-competitions/worldcup/    WC brain: groups/Annex-C/knockout rules,
-                          SimulationRules adapter, engine/pipeline,
-                          signal caches, benchmark, tests
-competitions/ucl/         UCL brain: Swiss/playoff/bracket rules,
-                          SimulationRules adapter, orchestrator/pipeline,
-                          calibration, bootstrap CIs, tests
-competitions/laliga/      LaLiga brain: round-robin + table rules,
-                          simulation, odds ingestion adapter, tests
-web/                      CompetitionRegistry, SimulationTaskService,
-                          startup flow, FastAPI sub-apps, vanilla-JS SPA
-tests/                    cross-cutting regression suites (truth model,
-                          engine contract, immutability, product contract)
-docs/                     ARCHITECTURE.md, GETTING-STARTED.md, TESTING.md
-```
+| Need | Document |
+|---|---|
+| Run it | [Getting started](docs/GETTING-STARTED.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) |
+| Configure it | [Configuration](docs/CONFIGURATION.md) |
+| Use the API | [API reference](docs/API.md) |
+| Understand the design | [Architecture](docs/ARCHITECTURE.md) · [Web layer](web/ARCHITECTURE.md) |
+| Develop / test | [Development](docs/DEVELOPMENT.md) · [Testing](docs/TESTING.md) |
+| Deploy / operate | [Deployment](DEPLOYMENT.md) · [Security](SECURITY.md) |
+| Evaluate claims | [Research](docs/RESEARCH.md) · [Simulation audit](docs/SIMULATION-AUDIT.md) |
+| Full index | [docs/README.md](docs/README.md) |
 
-## License and Attribution
+## Contributing and security
 
-This project's original source code is released under the [MIT License](LICENSE) © 2026 Sujoy.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities privately per [SECURITY.md](SECURITY.md) — please do not open public issues for security reports.
 
-### Scope and Exclusions
+## License and attribution
 
-The MIT license covers original prediction algorithms, simulation engines, orchestration pipelines, and web application code. It explicitly excludes and does not grant rights to:
+Original source code is released under the [MIT License](LICENSE) © 2026 Sujoy. The MIT license covers the prediction algorithms, simulation engines, orchestration, and web application. It does not grant rights to:
 
-- **Third-Party Web Fonts (`web/static/fonts/`):** Space Grotesk, Manrope, and JetBrains Mono are distributed under the [SIL Open Font License 1.1](web/static/fonts/OFL.txt).
-- **Sports Data & Fixtures (`competitions/*/data/`):** Historical results and backfill corpora are compiled from public domain sources (openfootball under CC0-1.0), research archives (football-data.co.uk per academic use terms), API-Football closing odds (CC-BY-4.0), and ClubElo mirrors (MIT).
-- **External API Data:** Real-time fixture, score, and market odds data accessed via Football-Data.org and The Odds API remain governed by their respective API terms of service.
-- **Trademarks & Competition Marks:** Competition names (FIFA World Cup, UEFA Champions League, LaLiga EA Sports), club names, and badges are property of their respective trademark holders. This project is unofficial and unaffiliated with FIFA, UEFA, or LNFP.
-
+- **Bundled fonts** (`web/static/fonts/`): Space Grotesk, Manrope, and JetBrains Mono under the [SIL Open Font License 1.1](web/static/fonts/OFL.txt).
+- **Sports data** (`competitions/*/data/`): compiled from public-domain sources, research archives (football-data.co.uk academic terms), and mirrors under their own licences — see each `COVERAGE.md`.
+- **External API data**: fixture, score, and odds data governed by the football-data.org and The Odds API terms.
+- **Trademarks**: FIFA World Cup, UEFA Champions League, LaLiga, club names and badges belong to their holders. Unofficial and unaffiliated with FIFA, UEFA, or LNFP.

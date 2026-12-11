@@ -1,5 +1,7 @@
 # Web layer architecture (Exchange 9C addendum)
 
+> Canonical system architecture: [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md). This file is the specialised freshness/refresh addendum for the web layer — cache-control middleware, refresh polling, and SPA lifecycle wiring — and does not duplicate the system design.
+
 Concise notes on how the live-data freshness machinery is layered. This
 file documents the shared-vs-configurable split; the code that enforces
 every rule below is `web/cache_control.py`, `web/static/refresh.js` and the
