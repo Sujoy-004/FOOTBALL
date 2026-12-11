@@ -47,23 +47,12 @@
   <script src="/config.js"></script>
   <script type="module" src="/api.js"></script>
   <script type="module" src="/wake_up.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
     /* ==========================================================================
        SWISS INTERNATIONAL TYPOGRAPHIC SYSTEM // ARCHITECTURAL DATA INTERFACE
-       Self-hosted distinct typefaces: Sora (Display) + Manrope (Body) + JetBrains Mono (Telemetry)
+       Self-hosted distinct typefaces: JetBrains Mono (display/chrome/data) + Manrope (Body prose)
        ========================================================================== */
 
-    @font-face {
-      font-family: 'Sora';
-      font-style: normal;
-      font-weight: 500 800;
-      font-display: swap;
-      src: url('/fonts/sora-latin.woff2') format('woff2');
-      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-    }
     @font-face {
       font-family: 'Manrope';
       font-style: normal;
@@ -94,94 +83,73 @@
     }
 
     :root {
-      --font-display: 'Sora', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color-scheme: light dark;
+      --font-sans: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --font-display: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       --font-body: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-      --transition-theme: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      --transition-theme: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+      --space-8: 48px;
+      --space-10: 64px;
+      --space-12: 96px;
+      --poster-bg: light-dark(#fbfbfb, #0c0c0e);
+      --poster-surface: light-dark(#ffffff, #161618);
+      --poster-surface-subtle: light-dark(#f5f5f7, #161618);
+      --poster-surface-card: light-dark(#ffffff, #161618);
+      --poster-border: light-dark(#e3e3e6, #38383a);
+      --poster-border-strong: light-dark(#1d1d1f, #ffffff);
+      --poster-text: light-dark(#1d1d1f, #ffffff);
+      --poster-text-muted: light-dark(#6e6e73, #a1a1a6);
+      --poster-text-dim: light-dark(#6e6e73, #a1a1a6);
+      --accent-info: light-dark(#0066d6, #007aff);
+      --badge-fact-bg: light-dark(#DCFCE7, #064E3B);
+      --badge-fact-txt: light-dark(#14532D, #86EFAC);
     }
 
-    /* THEME 1: WORLD CUP 2026 // HIGH-CONTRAST INTERNATIONAL SLATE & TERRACOTTA */
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+
+    /* THEME 1: WORLD CUP 2026 // accent only (pip/active, D3); base tokens in :root light-dark() */
     body.theme-worldcup {
-      --poster-bg: #F8FAFC;
-      --poster-surface: #FFFFFF;
-      --poster-surface-subtle: #F1F5F9;
-      --poster-surface-card: #FFFFFF;
-      --poster-border: #CBD5E1;
-      --poster-border-strong: #0F172A;
-      --poster-text: #0F172A;
-      --poster-text-muted: #475569;
-      --poster-text-dim: #475569;
-      --poster-accent: #9A3412;           /* Deep High-Contrast Terracotta (5.6:1 against #FFFFFF, 4.7:1 against #F1F5F9) */
+      --poster-accent: #9A3412;
       --poster-accent-hover: #7C2D12;
       --poster-accent-tint: #FEF3C7;
       --poster-accent-line: #C2410C;
       --poster-secondary: #B45309;
-      --badge-fact-bg: #DCFCE7;
-      --badge-fact-txt: #14532D;          /* Passes 7.8:1 */
-      --badge-sim-bg: #FFEDD5;
-      --badge-sim-txt: #7C2D12;           /* Passes 7.1:1 */
+      --badge-sim-bg: light-dark(#FFEDD5, #7C2D12);
+      --badge-sim-txt: light-dark(#7C2D12, #FDBA74);
     }
 
-    /* THEME 2: UEFA CHAMPIONS LEAGUE // HIGH-CONTRAST ROYAL COBALT & SLATE */
+    /* THEME 2: UEFA CHAMPIONS LEAGUE // accent only (pip/active, D3) */
     body.theme-ucl {
-      --poster-bg: #F8FAFC;
-      --poster-surface: #FFFFFF;
-      --poster-surface-subtle: #F1F5F9;
-      --poster-surface-card: #FFFFFF;
-      --poster-border: #CBD5E1;
-      --poster-border-strong: #0B192C;
-      --poster-text: #0B192C;
-      --poster-text-muted: #334E68;
-      --poster-text-dim: #334E68;
-      --poster-accent: #0047BA;           /* Official High-Contrast UEFA Cobalt (6.5:1 against #FFFFFF) */
+      --poster-accent: #0047BA;
       --poster-accent-hover: #00368C;
       --poster-accent-tint: #EBF3FE;
       --poster-accent-line: #1D4ED8;
       --poster-secondary: #0284C7;
-      --badge-fact-bg: #DCFCE7;
-      --badge-fact-txt: #14532D;
-      --badge-sim-bg: #EBF3FE;
-      --badge-sim-txt: #00368C;
+      --badge-sim-bg: light-dark(#EBF3FE, #7C2D12);
+      --badge-sim-txt: light-dark(#00368C, #FDBA74);
     }
 
-    /* THEME 3: LALIGA EA SPORTS // HIGH-CONTRAST SPANISH CRIMSON */
+    /* THEME 3: LALIGA EA SPORTS // accent only (pip/active, D3) */
     body.theme-laliga {
-      --poster-bg: #F8FAFC;
-      --poster-surface: #FFFFFF;
-      --poster-surface-subtle: #F1F5F9;
-      --poster-surface-card: #FFFFFF;
-      --poster-border: #CBD5E1;
-      --poster-border-strong: #201213;
-      --poster-text: #201213;
-      --poster-text-muted: #593537;
-      --poster-text-dim: #593537;
-      --poster-accent: #B91C1C;           /* Official Spanish Crimson (5.8:1 against #FFFFFF) */
+      --poster-accent: #B91C1C;
       --poster-accent-hover: #991B1B;
       --poster-accent-tint: #FEE2E2;
       --poster-accent-line: #DC2626;
       --poster-secondary: #991B1B;
-      --badge-fact-bg: #DCFCE7;
-      --badge-fact-txt: #14532D;
-      --badge-sim-bg: #FEE2E2;
-      --badge-sim-txt: #7F1D1D;
+      --badge-sim-bg: light-dark(#FEE2E2, #7C2D12);
+      --badge-sim-txt: light-dark(#7F1D1D, #FDBA74);
     }
 
-    /* DARK EXHIBITION TELEMETRY MODE OVERRIDES */
-    body.theme-dark {
-      --poster-bg: #090D13;
-      --poster-surface: #111827;
-      --poster-surface-subtle: #1F2937;
-      --poster-surface-card: #111827;
-      --poster-border: #374151;
-      --poster-border-strong: #E5E7EB;
-      --poster-text: #F9FAFB;             /* 16:1 against #111827 */
-      --poster-text-muted: #9CA3AF;       /* 6.4:1 against #111827 */
-      --poster-text-dim: #6B7280;
-      --badge-fact-bg: #064E3B;
-      --badge-fact-txt: #86EFAC;
-      --badge-sim-bg: #7C2D12;
-      --badge-sim-txt: #FDBA74;
-    }
+    /* Dark mode is via :root[data-theme] color-scheme + light-dark(); body.theme-dark
+       class kept for compatibility (toggleCockpitTheme sets both). Accents scoped below. */
     body.theme-dark.theme-worldcup {
       --poster-accent: #FB923C;
       --poster-accent-hover: #F97316;
@@ -244,6 +212,7 @@
     html {
       scroll-behavior: smooth;
       font-size: 16px;
+      overflow-x: clip;
     }
 
     body {
@@ -259,6 +228,7 @@
       flex-direction: column;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
     }
 
     ::selection {
@@ -286,9 +256,30 @@
     select:focus-visible,
     input:focus-visible,
     details summary:focus-visible {
-      outline: 2px solid var(--poster-accent);
+      outline: 2px solid var(--accent-info);
       outline-offset: 2px;
+      transition: none;
     }
+
+    /* Phase 2: skip-link (first focusable, reveal overlays without shifting layout) */
+    .skip-link {
+      position: absolute;
+      left: 8px;
+      top: -48px;
+      z-index: 200;
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 10px 16px;
+      background: var(--poster-surface);
+      color: var(--poster-text);
+      border: 1px solid var(--poster-border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus, .skip-link:focus-visible { top: 8px; border-color: var(--accent-info); }
 
     /* Headings & Typographic Hierarchy */
     h1, h2, h3, h4 {
@@ -303,12 +294,23 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* BANNED KICKERS OUTRIGHT PURGE */
+    /* Phase 4: conforming sentence-case mono labels (no tracked-caps eyebrows) */
     .hero-pretitle,
-    .site-section-kicker,
-    .cockpit-workspace-kicker,
-    .site-hero-overline {
+    .cockpit-workspace-kicker {
       display: none !important;
+    }
+
+    .site-section-kicker,
+    .site-hero-overline {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      font-style: normal;
+      letter-spacing: normal;
+      text-transform: none;
+      color: var(--poster-text-muted);
+      margin: 0 0 var(--space-2) 0;
     }
 
     /* Watermark graphic suppression for zero low-contrast text */
@@ -327,7 +329,7 @@
       align-items: center;
       justify-content: space-between;
       min-height: 64px;
-      padding: 10px 28px;
+      padding: 8px 20px;
       background: var(--poster-surface);
       border-bottom: 1px solid var(--poster-border);
       transition: var(--transition-theme);
@@ -375,19 +377,23 @@
 
     .site-nav-link {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.01em;
       color: var(--poster-text-muted);
       text-decoration: none;
       padding: 6px 4px;
-      transition: color 0.15s ease;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
-
-    .site-nav-link:hover {
-      color: var(--poster-accent);
-    }
+    .site-nav-link::before { content: "["; opacity: 0; margin-right: 2px; }
+    .site-nav-link::after { content: "]"; opacity: 0; margin-left: 2px; }
+    .site-nav-link:hover, .site-nav-link:focus-visible { opacity: 1; color: var(--poster-text); border-bottom-color: var(--accent-info); }
+    .site-nav-link:hover::before, .site-nav-link:hover::after,
+    .site-nav-link:focus-visible::before, .site-nav-link:focus-visible::after { opacity: 0.7; }
 
     .site-nav-actions {
       display: flex;
@@ -396,6 +402,7 @@
       flex-wrap: wrap;
     }
 
+    #btn-site-theme-toggle, #btn-theme-toggle { min-height: 48px; }
     .site-btn-cockpit {
       display: inline-flex;
       align-items: center;
@@ -450,16 +457,21 @@
     .site-hero-section {
       max-width: 1400px;
       margin: 0 auto;
-      padding: 56px 28px 36px 28px;
+      padding: var(--space-6) 28px var(--space-5) 28px;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: var(--space-4);
+    }
+
+    .site-hero-overline {
+      margin: 0;
     }
 
     .site-hero-h1 {
       font-family: var(--font-display);
-      font-size: clamp(34px, 4.8vw, 56px);
+      font-size: clamp(32px, 4vw, 48px);
       font-weight: 800;
+      font-style: normal;
       line-height: 1.1;
       letter-spacing: -0.035em;
       margin: 0;
@@ -475,33 +487,15 @@
       margin: 0;
     }
 
-    .site-hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 4px;
-    }
-
-    .site-hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      background: var(--poster-surface);
-      border: 1px solid var(--poster-border);
+    .site-hero-labels {
       font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 600;
-      color: var(--poster-text);
-      border-radius: 2px;
-    }
-
-    .site-hero-badge .pip {
-      width: 8px;
-      height: 8px;
-      background: #15803D;
-      display: inline-block;
-      border-radius: 50%;
+      font-style: normal;
+      letter-spacing: normal;
+      text-transform: none;
+      color: var(--poster-text-muted);
+      margin: 0;
     }
 
     .site-hero-ctas {
@@ -523,8 +517,8 @@
       font-family: var(--font-mono);
       font-size: 13px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      text-transform: none;
+      letter-spacing: normal;
       text-decoration: none;
       min-height: 44px;
       border-radius: 2px;
@@ -548,8 +542,8 @@
       font-family: var(--font-mono);
       font-size: 13px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      text-transform: none;
+      letter-spacing: normal;
       text-decoration: none;
       min-height: 44px;
       border-radius: 2px;
@@ -766,53 +760,42 @@
     /* Competition Switcher */
     .comp-switcher {
       display: flex;
-      border: 1px solid var(--poster-border-strong);
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid var(--poster-border);
+      border-radius: 999px;
       background: var(--poster-surface-subtle);
       overflow-x: auto;
       white-space: nowrap;
       -webkit-overflow-scrolling: touch;
+      max-width: 100%;
     }
 
     .comp-switch-btn {
       background: transparent;
-      border: none;
-      border-right: 1px solid var(--poster-border-strong);
+      border: 1px solid transparent;
+      border-radius: 999px;
       padding: 10px 18px;
-      font-family: var(--font-display);
+      font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 700;
       color: var(--poster-text-muted);
       cursor: pointer;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      min-height: 44px;
-      transition: all 0.15s ease;
-      display: flex;
+      min-height: 48px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
       text-decoration: none;
+      flex: 0 0 auto;
     }
-
-    .comp-switch-btn:last-child {
-      border-right: none;
-    }
-
-    .comp-switch-btn:hover {
-      background: var(--poster-surface);
-      color: var(--poster-text);
-    }
-
-    .comp-switch-btn.active {
-      background: var(--poster-accent);
-      color: #FFFFFF;
-    }
-
-    .comp-switch-btn .color-pip {
-      width: 8px;
-      height: 8px;
-      border: 1px solid currentColor;
-      border-radius: 1px;
-    }
+    .comp-switch-btn:hover { background: var(--poster-surface); color: var(--poster-text); }
+    .comp-switch-btn.active { background: var(--poster-text); color: var(--poster-bg); border-color: var(--poster-text); }
+    /* D3: competition accent only as pip in active pill */
+    .comp-switch-btn .color-pip { display: none; width: 8px; height: 8px; border-radius: 999px; flex: 0 0 auto; }
+    .comp-switch-btn.active .color-pip { display: inline-block; }
 
     .masthead-right {
       display: flex;
@@ -855,9 +838,8 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      text-transform: uppercase;
       border-radius: 2px;
-      transition: all 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
     .btn-refresh:hover {
@@ -987,68 +969,40 @@
        ========================================================================== */
     .tab-bar-swiss {
       display: flex;
-      border-bottom: 2px solid var(--poster-border-strong);
-      background: transparent;
-      gap: 2px;
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid var(--poster-border);
+      border-radius: 999px;
+      background: var(--poster-surface-subtle);
       overflow-x: auto;
       white-space: nowrap;
       -webkit-overflow-scrolling: touch;
+      max-width: 100%;
     }
 
     .tab-btn-swiss {
       background: transparent;
       border: 1px solid transparent;
-      border-bottom: none;
-      padding: 12px 24px;
-      font-family: var(--font-display);
-      font-size: 13px;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: var(--font-mono);
+      font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       color: var(--poster-text-muted);
       cursor: pointer;
-      position: relative;
-      min-height: 44px;
-      transition: all 0.15s ease;
-      display: flex;
+      min-height: 48px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
+      flex: 0 0 auto;
     }
-
-    .tab-btn-swiss:hover {
-      color: var(--poster-text);
-      background: var(--poster-surface);
-    }
-
-    .tab-btn-swiss.active {
-      color: var(--poster-accent);
-      background: var(--poster-surface);
-      border-color: var(--poster-border-strong);
-      border-width: 2px 2px 0 2px;
-      font-weight: 800;
-      margin-bottom: -2px;
-      z-index: 10;
-    }
-
-    .tab-btn-swiss.active::after {
-      content: '';
-      position: absolute;
-      top: -2px;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: var(--poster-accent);
-    }
-
-    .tab-index-badge {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--poster-text-dim);
-    }
-
-    .tab-btn-swiss.active .tab-index-badge {
-      color: var(--poster-accent);
-    }
+    .tab-btn-swiss:hover { color: var(--poster-text); background: var(--poster-surface); }
+    .tab-btn-swiss.active { color: var(--poster-bg); background: var(--poster-text); border-color: var(--poster-text); font-weight: 700; }
+    .tab-index-badge { font-family: var(--font-mono); font-size: 11px; color: var(--poster-text-dim); }
+    .tab-btn-swiss.active .tab-index-badge { color: inherit; opacity: 0.75; }
 
     /* Main Tab Content Panes */
     .tab-pane {
@@ -1072,7 +1026,8 @@
 
     .poster-card {
       background: var(--poster-surface);
-      border: 1px solid var(--poster-border-strong);
+      border: 1px solid var(--poster-border);
+      border-radius: 2px;
       padding: 24px;
       display: flex;
       flex-direction: column;
@@ -1115,6 +1070,16 @@
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
     }
+    /* Phase 3: sticky header within page scroll (wrapper scrolls horizontally only) */
+    .table-swiss thead th {
+      position: sticky;
+      top: 0;
+      background: var(--poster-surface);
+      z-index: 1;
+    }
+    .table-swiss td { font-variant-numeric: tabular-nums; }
+    .table-swiss tr.is-active td { background: var(--poster-accent-tint); }
+    .table-swiss tr.is-active:hover td { background: var(--poster-accent-tint); }
 
     .table-swiss {
       width: 100%;
@@ -1235,7 +1200,7 @@
       font-weight: 800;
       text-transform: uppercase;
       padding-bottom: 8px;
-      border-bottom: 2px solid var(--poster-border-strong);
+      border-bottom: 1px solid var(--poster-border-strong);
       margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
@@ -1277,7 +1242,7 @@
       font-weight: 800;
       text-transform: uppercase;
       padding-bottom: 6px;
-      border-bottom: 2px solid var(--poster-border-strong);
+      border-bottom: 1px solid var(--poster-border-strong);
       color: var(--poster-text);
       display: flex;
       justify-content: space-between;
@@ -1289,7 +1254,7 @@
       border-radius: 2px;
       padding: 12px 14px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -1297,8 +1262,12 @@
 
     .match-tile-swiss:hover {
       border-color: var(--poster-accent);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      background: var(--poster-surface-subtle);
+    }
+    .match-tile-swiss:focus-visible, .md-row:focus-visible {
+      outline: 2px solid var(--accent-info);
+      outline-offset: 2px;
+      transition: none;
     }
 
     .match-tile-swiss.fact-match {
@@ -1367,7 +1336,7 @@
       font-weight: 800;
       text-transform: uppercase;
       padding-bottom: 6px;
-      border-bottom: 2px solid var(--poster-border-strong);
+      border-bottom: 1px solid var(--poster-border-strong);
       color: var(--poster-text);
       letter-spacing: 0.05em;
     }
@@ -1485,8 +1454,13 @@
       font-weight: 700;
       color: var(--poster-text);
       min-height: 44px;
-      outline: none;
       border-radius: 2px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .select-swiss:focus-visible, .input-swiss:focus-visible {
+      outline: 2px solid var(--accent-info);
+      outline-offset: 2px;
+      transition: none;
     }
 
     .btn-action-primary {
@@ -1497,12 +1471,11 @@
       font-family: var(--font-display);
       font-size: 13px;
       font-weight: 800;
-      text-transform: uppercase;
       letter-spacing: 0.05em;
       cursor: pointer;
       min-height: 44px;
       border-radius: 2px;
-      transition: all 0.15s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -1521,11 +1494,11 @@
       font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 700;
-      text-transform: uppercase;
       min-height: 44px;
       border-radius: 2px;
       cursor: pointer;
       text-align: center;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
     .btn-action-secondary:hover {
@@ -1549,8 +1522,9 @@
     }
 
     .sim-results-card {
-      border: 1px solid var(--poster-border-strong);
+      border: 1px solid var(--poster-border);
       background: var(--poster-surface);
+      border-radius: 2px;
       padding: 24px;
       display: flex;
       flex-direction: column;
@@ -1586,7 +1560,8 @@
       flex-direction: column;
       max-height: 90vh;
       overflow-y: auto;
-      border-radius: 4px;
+      border-radius: 2px;
+      color: var(--poster-text);
     }
 
     .modal-header-swiss {
@@ -1602,7 +1577,6 @@
       font-family: var(--font-display);
       font-size: 16px;
       font-weight: 800;
-      text-transform: uppercase;
       letter-spacing: -0.01em;
       color: var(--poster-text);
     }
@@ -1612,13 +1586,17 @@
       border: 1px solid var(--poster-border-strong);
       font-size: 18px;
       font-weight: 700;
-      width: 36px;
-      height: 36px;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       border-radius: 2px;
+      color: var(--poster-text);
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
     .modal-body-swiss {
@@ -1632,10 +1610,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border: 1px solid var(--poster-border);
-      padding: 18px 24px;
-      background: var(--poster-surface-subtle);
-      border-radius: 2px;
+      padding: 0 0 18px 0;
+      border-bottom: 1px solid var(--poster-border);
     }
 
     .m-team {
@@ -1713,6 +1689,7 @@
       border-collapse: collapse;
       font-family: var(--font-mono);
       font-size: 12px;
+      font-variant-numeric: tabular-nums;
     }
 
     .poisson-grid-swiss th, .poisson-grid-swiss td {
@@ -1795,9 +1772,28 @@
       font-family: var(--font-display);
       font-size: clamp(24px, 3.2vw, 36px);
       font-weight: 800;
+      font-style: normal;
       letter-spacing: -0.025em;
       margin: 0 0 10px 0;
       color: var(--poster-text);
+    }
+
+    /* Phase 4: one-shot reveal — plain CSS defaults to visible end-state.
+       Hidden start-state only exists under html.js-reveal (added by JS). */
+    @keyframes section-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .js-reveal .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .js-reveal .reveal.is-revealed {
+      opacity: 1;
+      transform: none;
+      animation: section-in 0.45s ease-out;
     }
 
     .site-section-desc {
@@ -1903,13 +1899,12 @@
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
-      text-transform: uppercase;
       color: var(--poster-text);
       cursor: pointer;
       white-space: nowrap;
       border-radius: 2px;
-      min-height: 32px;
-      transition: background 0.15s ease, color 0.15s ease;
+      min-height: 44px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
     .btn-copy-cmd:hover {
@@ -1937,6 +1932,7 @@
     }
 
     .faq-summary {
+      min-height: 48px;
       padding: 18px 22px;
       font-family: var(--font-display);
       font-size: 16px;
@@ -1983,6 +1979,46 @@
     .faq-content p:last-child {
       margin: 0;
     }
+    @media (prefers-reduced-motion: reduce) {
+      .faq-item, .faq-content { transition: none; }
+      html { scroll-behavior: auto; }
+      .js-reveal .reveal,
+      .js-reveal .reveal.is-revealed {
+        opacity: 1;
+        transform: none;
+        animation: none;
+        transition: none;
+      }
+      .btn-refresh.spinning svg { animation: none; }
+      .site-cta-primary:hover { transform: none; }
+    }
+
+    /* Phase 4: <40rem feature cards become full-width hairline rows (still visible, no JS gating) */
+    @media (max-width: 39.999rem) {
+      .site-grid-3,
+      .site-grid-2 {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .site-grid-3 .site-card,
+      .site-grid-2 .site-card {
+        border: none;
+        border-bottom: 1px solid var(--poster-border);
+        border-radius: 0;
+        padding: var(--space-5) 0;
+      }
+      .site-grid-3 .site-card:last-child,
+      .site-grid-2 .site-card:last-child {
+        border-bottom: none;
+      }
+    }
+    /* Phase 3: coarse-pointer 48px targets for touched controls */
+    @media (pointer: coarse) {
+      .btn-refresh, .btn-action-primary, .btn-action-secondary,
+      .select-swiss, .input-swiss, .btn-copy-cmd,
+      .match-tile-swiss, .faq-summary { min-height: 48px; }
+      .btn-modal-close { width: 48px; height: 48px; min-width: 48px; min-height: 48px; }
+    }
 
     /* ==========================================================================
        GLOBAL SITE FOOTER
@@ -1990,8 +2026,8 @@
     .site-footer {
       max-width: 1400px;
       margin: 0 auto;
-      padding: 48px 28px;
-      border-top: 2px solid var(--poster-border-strong);
+      padding: 48px 28px 24px;
+      border-top: 1px solid var(--poster-border);
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 36px;
@@ -2020,11 +2056,17 @@
       color: var(--poster-text-muted);
       text-decoration: none;
       transition: color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
     }
-
-    .site-footer-link:hover {
-      color: var(--poster-accent);
-    }
+    .site-footer-link::before { content: "["; opacity: 0; margin-right: 2px; }
+    .site-footer-link::after { content: "]"; opacity: 0; margin-left: 2px; }
+    .site-footer-link:hover, .site-footer-link:focus-visible { color: var(--poster-text); }
+    .site-footer-link:hover::before, .site-footer-link:hover::after,
+    .site-footer-link:focus-visible::before, .site-footer-link:focus-visible::after { opacity: 0.7; }
+    .footer-status { font-family: var(--font-mono); font-size: 12px; color: var(--poster-text-muted); border: 1px solid var(--poster-border); border-radius: 999px; padding: 4px 12px; display: inline-flex; align-items: center; min-height: 32px; }
+    .footer-wordmark { grid-column: 1 / -1; font-family: var(--font-mono); font-weight: 700; font-size: clamp(56px, 12vw, 160px); line-height: 1; letter-spacing: -0.04em; color: var(--poster-border); text-align: center; user-select: none; overflow-x: clip; padding-top: 12px; }
 
     .md-row {
       display: flex;
@@ -2081,10 +2123,14 @@
       .site-section {
         padding: 48px 16px;
       }
+      .site-nav-header { padding: 8px 12px; }
+      .site-nav-links { gap: 4px 12px; }
+      .comp-switcher, .tab-bar-swiss { max-width: 100%; }
     }
   </style>
 </head>
 <body class="theme-worldcup">
+  <a class="skip-link" href="#cockpit">Skip to cockpit</a>
 
   <!-- Top Global Sticky Navigation Bar -->
   <header class="site-nav-header" role="banner">
@@ -2106,9 +2152,9 @@
     </nav>
 
     <div class="site-nav-actions">
-      <button class="btn-refresh" id="btn-site-theme-toggle" onclick="toggleCockpitTheme()" title="Toggle Dark/Light Mode">
-        <span id="site-theme-icon">&#9788;</span>
-        <span id="site-theme-text">LIGHT POSTER</span>
+      <button class="btn-refresh" id="btn-site-theme-toggle" type="button" onclick="toggleCockpitTheme()" aria-label="System theme. Switch to Light">
+        <span id="site-theme-icon" aria-hidden="true">&#9684;</span>
+        <span id="site-theme-text">SYSTEM</span>
       </button>
       <a class="site-btn-github" href="https://github.com/Sujoy-004/FOOTBALL" target="_blank" rel="noopener noreferrer" title="View Source on GitHub">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -2123,31 +2169,21 @@
 
   <!-- Website Hero Presentation -->
   <section class="site-hero-section" aria-label="Platform Overview">
+    <p class="site-hero-overline">Prediction kernel and simulation</p>
         <h1 class="site-hero-h1">Match Prediction &amp; Simulation Platform</h1>
     <p class="site-hero-lead">
-      A mathematically rigorous prediction kernel and seeded Monte Carlo simulation engine.
-      Real played fixtures are treated as immutable facts; simulated outcomes carry explicit mathematical
-      provenance and are automatically retired when real results land. Benchmarked against naive baseline models
-      with transparent calibration.
+      Real played fixtures stay immutable, simulated outcomes carry explicit mathematical provenance and retire automatically when real results land, with transparent calibration against naive baselines.
     </p>
-
-    <div class="site-hero-badges">
-      <div class="site-hero-badge"><span class="pip"></span> ZERO UNLABELED INFERENCE</div>
-      <div class="site-hero-badge"><span class="pip"></span> IMMUTABLE PLAYED FIXTURES</div>
-      <div class="site-hero-badge"><span class="pip"></span> AUTOMATIC RESULT RETIREMENT</div>
-      <div class="site-hero-badge"><span class="pip"></span> DUAL FACTUAL &amp; SIMULATED MODES</div>
-    </div>
+    <p class="site-hero-labels">Zero unlabeled inference &middot; Immutable played fixtures &middot; Automatic result retirement &middot; Dual factual &amp; simulated modes</p>
 
     <div class="site-hero-ctas">
-      <a class="site-cta-primary" href="#cockpit">Launch Interactive Cockpit &darr;</a>
-      <a class="site-cta-secondary" href="#competitions">Explore 3 Competitions &rarr;</a>
-      <a class="site-cta-secondary" href="#architecture">Architecture &amp; Guarantees &rarr;</a>
+      <a class="site-cta-primary" href="#cockpit">Launch interactive cockpit &darr;</a>
     </div>
   </section>
 
 
   <!-- Dedicated Direct Product Interface / Interactive Cockpit Section -->
-  <section class="site-cockpit-workspace" id="cockpit" aria-label="Interactive Prediction Cockpit">
+  <section class="site-cockpit-workspace" id="cockpit" tabindex="-1" aria-label="Interactive Prediction Cockpit">
     <div class="cockpit-workspace-header">
       <div>
                 <h2 class="cockpit-workspace-title">Interactive Multi-Competition Prediction &amp; Simulation Cockpit</h2>
@@ -2218,9 +2254,9 @@
 
       <!-- Provenance Mode & Refresh CTA -->
       <div class="masthead-right" data-od-id="masthead-actions">
-        <button class="btn-refresh" id="btn-theme-toggle" onclick="toggleCockpitTheme()" title="Toggle Dark/Light Mode">
-          <span id="cockpit-theme-icon">&#9788;</span>
-          <span id="cockpit-theme-text">LIGHT POSTER</span>
+        <button class="btn-refresh" id="btn-theme-toggle" type="button" onclick="toggleCockpitTheme()" aria-label="System theme. Switch to Light">
+          <span id="cockpit-theme-icon" aria-hidden="true">&#9684;</span>
+          <span id="cockpit-theme-text">SYSTEM</span>
         </button>
         <div class="mode-pill" id="masthead-mode-pill">
           <span id="mode-text">MODE: FACTUAL STORE</span>
@@ -2479,8 +2515,9 @@
   <!-- ========================================================================
        SECTION: COMPETITIONS (3 TOURNAMENT BRAINS)
        ======================================================================== -->
-  <section class="site-section" id="competitions" aria-label="Tournament Brains">
+  <section class="site-section reveal" id="competitions" aria-label="Tournament Brains">
     <div class="site-section-header">
+      <p class="site-section-kicker">Competitions</p>
             <h2 class="site-section-title">Three Autonomous Competition Engines</h2>
       <p class="site-section-desc">
         Each competition is an independent brain owning its format rules, tiebreaker criteria, and progression logic.
@@ -2539,8 +2576,9 @@
   <!-- ========================================================================
        SECTION: PREDICTION KERNEL & 5-SIGNAL ENSEMBLE
        ======================================================================== -->
-  <section class="site-section" id="engine" aria-label="Prediction Kernel & Signals">
+  <section class="site-section reveal" id="engine" aria-label="Prediction Kernel & Signals">
     <div class="site-section-header">
+      <p class="site-section-kicker">Engine</p>
             <h2 class="site-section-title">5-Signal Ensemble &amp; Bivariate Poisson Engine</h2>
       <p class="site-section-desc">
         Match probabilities are produced by an ensemble engine blending five independent signals with inverse log-loss calibration weights, combined with a Poisson expected-goals distribution.
@@ -2619,8 +2657,9 @@
   <!-- ========================================================================
        SECTION: ARCHITECTURE & TRUTHFULNESS
        ======================================================================== -->
-  <section class="site-section" id="architecture" aria-label="System Architecture & Truthfulness">
+  <section class="site-section reveal" id="architecture" aria-label="System Architecture & Truthfulness">
     <div class="site-section-header">
+      <p class="site-section-kicker">Architecture</p>
             <h2 class="site-section-title">Truthful Ingestion Guarantees &amp; Baseline Edge</h2>
       <p class="site-section-desc">
         FOOTBALL does not guess, fabricate numbers, or blend simulated data into factual stores.
@@ -2681,8 +2720,9 @@
   <!-- ========================================================================
        SECTION: QUICK START & DEVELOPER REFERENCE
        ======================================================================== -->
-  <section class="site-section" id="quickstart" aria-label="Quick Start Reference">
+  <section class="site-section reveal" id="quickstart" aria-label="Quick Start Reference">
     <div class="site-section-header">
+      <p class="site-section-kicker">Quick start</p>
             <h2 class="site-section-title">Quick Start &amp; CLI Commands</h2>
       <p class="site-section-desc">
         Launch the FastAPI backend, run historical evaluation backfills, or execute Monte Carlo simulations directly from the command line.
@@ -2700,7 +2740,7 @@
           <p>Launches the unified FastAPI ASGI application with all competition adapters mounted on port 8080.</p>
           <div class="cmd-box">
             <code>python -m web.server</code>
-            <button class="btn-copy-cmd" data-copy="python -m web.server">COPY</button>
+            <button class="btn-copy-cmd" aria-live="polite" data-copy="python -m web.server">Copy</button>
           </div>
         </div>
       </div>
@@ -2715,7 +2755,7 @@
           <p>Re-evaluates the historical 2025/26 tournament dataset against naive and market baselines.</p>
           <div class="cmd-box">
             <code>python -m competitions.ucl.historical_backfill.build</code>
-            <button class="btn-copy-cmd" data-copy="python -m competitions.ucl.historical_backfill.build">COPY</button>
+            <button class="btn-copy-cmd" aria-live="polite" data-copy="python -m competitions.ucl.historical_backfill.build">Copy</button>
           </div>
         </div>
       </div>
@@ -2730,7 +2770,7 @@
           <p>Executes all 2,339 automated unit, integration, and architecture tests in offline snapshot mode.</p>
           <div class="cmd-box">
             <code>python -m pytest && node --test web/static/refresh.test.mjs</code>
-            <button class="btn-copy-cmd" data-copy="python -m pytest && node --test web/static/refresh.test.mjs">COPY</button>
+            <button class="btn-copy-cmd" aria-live="polite" data-copy="python -m pytest && node --test web/static/refresh.test.mjs">Copy</button>
           </div>
         </div>
       </div>
@@ -2740,8 +2780,9 @@
   <!-- ========================================================================
        SECTION: FREQUENTLY ASKED QUESTIONS (FAQ)
        ======================================================================== -->
-  <section class="site-section" id="faq" aria-label="Frequently Asked Questions">
+  <section class="site-section reveal" id="faq" aria-label="Frequently Asked Questions">
     <div class="site-section-header">
+      <p class="site-section-kicker">Frequently asked questions</p>
             <h2 class="site-section-title">Frequently Asked Questions</h2>
       <p class="site-section-desc">
         Understanding the core methodologies, data provenance boundaries, and operational guarantees.
@@ -2751,35 +2792,35 @@
     <div style="max-width: 900px;">
       <details class="faq-item">
         <summary class="faq-summary">How does the system ensure simulated predictions never overwrite real results?</summary>
-        <div class="faq-content">
+        <div class="faq-content" role="region" aria-label="How does the system ensure simulated predictions never overwrite real results?">
           <p>Played matches are stored with immutable <code>MatchStatus.PLAYED</code> status. The simulation engine only evaluates unplayed matches (<code>MatchStatus.SCHEDULED</code>) and tags all generated outcomes with <code>ResultProvenance.SIMULATED</code>. Factual and simulated states reside in separate data stores.</p>
         </div>
       </details>
 
       <details class="faq-item">
         <summary class="faq-summary">What happens when an external data provider is unavailable or down?</summary>
-        <div class="faq-content">
+        <div class="faq-content" role="region" aria-label="What happens when an external data provider is unavailable or down?">
           <p>The platform operates with a 100% offline-first guarantee. Every competition includes a verified, pre-committed local snapshot dataset. If external APIs fail or are rate-limited, the system falls back gracefully to cached snapshots with an explicit STALE indicator.</p>
         </div>
       </details>
 
       <details class="faq-item">
         <summary class="faq-summary">How often are live match scores and standings refreshed?</summary>
-        <div class="faq-content">
+        <div class="faq-content" role="region" aria-label="How often are live match scores and standings refreshed?">
           <p>The browser application performs automated background polling every 60 seconds with instant catch-up when returning to the tab. Furthermore, an automated GitHub Actions keep-awake workflow triggers periodic synchronization, ensuring data freshness.</p>
         </div>
       </details>
 
       <details class="faq-item">
         <summary class="faq-summary">How are match probabilities calculated and blended?</summary>
-        <div class="faq-content">
+        <div class="faq-content" role="region" aria-label="How are match probabilities calculated and blended?">
           <p>Probabilities originate from five independent signals: Refined Elo ratings, Consensus Market Odds, Rolling Form, Squad Valuation, and Rest Days. These signals are blended by an <code>EnsembleEngine</code> using inverse log-loss calibration weights fitted to historical out-of-sample matches.</p>
         </div>
       </details>
 
       <details class="faq-item">
         <summary class="faq-summary">Can I run Monte Carlo simulations with a custom seed for reproducible results?</summary>
-        <div class="faq-content">
+        <div class="faq-content" role="region" aria-label="Can I run Monte Carlo simulations with a custom seed for reproducible results?">
           <p>Yes. The interactive simulation panel exposes both iteration count (1 to 1,000,000) and an optional random seed input. Providing a fixed integer seed guarantees byte-for-byte identical tournament progression and champion probability distributions.</p>
         </div>
       </details>
@@ -2824,13 +2865,20 @@
       <a class="site-footer-link" href="https://github.com/Sujoy-004/FOOTBALL" target="_blank" rel="noopener noreferrer">GitHub Repository &nearr;</a>
       <span style="margin-top: 8px; font-size: 12px;">&copy; 2026 FOOTBALL. Released under MIT License.</span>
     </div>
+    <div class="site-footer-col">
+      <div class="site-footer-title">STATUS</div>
+      <span class="footer-status">API health: <a class="site-footer-link" href="https://football-api-c83v.onrender.com/health" target="_blank" rel="noopener noreferrer" style="min-height: auto;">linked (/health)</a></span>
+      <span>Acquisition state shown in cockpit bar above.</span>
+      <button class="btn-refresh" id="btn-footer-theme-toggle" type="button" onclick="toggleCockpitTheme()" aria-label="System theme. Switch to Light"><span id="footer-theme-text">Theme: System</span></button>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">FOOTBALL</div>
   </footer>
 
 <div class="modal-backdrop-swiss" id="match-modal-backdrop" onclick="closeMatchModalOnBackdrop(event)">
-    <div class="modal-window-swiss" data-od-id="match-modal">
+    <div class="modal-window-swiss" data-od-id="match-modal" role="dialog" aria-modal="true" aria-labelledby="modal-match-title">
       <div class="modal-header-swiss">
-        <h3 class="modal-title-swiss" id="modal-match-title">FIXTURE DETAIL // PROBABILISTIC ARENA</h3>
-        <button class="btn-modal-close" onclick="closeMatchModal()">&times;</button>
+        <h3 class="modal-title-swiss" id="modal-match-title">Fixture detail — probabilistic arena</h3>
+        <button class="btn-modal-close" type="button" aria-label="Close dialog" onclick="closeMatchModal()">&times;</button>
       </div>
 
       <div class="modal-body-swiss">
@@ -2902,14 +2950,14 @@
                 <span>REST DAYS DIFFERENTIAL:</span>
                 <span id="m-whatif-rest-val" style="font-weight: 700;">+1 Day</span>
               </div>
-              <input type="range" id="m-slider-rest" min="-5" max="5" value="1" step="1" oninput="updateModalWhatIf()" style="width: 100%;">
+              <input type="range" id="m-slider-rest" min="-5" max="5" value="1" step="1" aria-label="Rest days differential" aria-describedby="m-whatif-rest-val" oninput="updateModalWhatIf()" style="width: 100%;">
             </div>
             <div>
               <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; margin-bottom: 4px;">
                 <span>SQUAD VALUE MULTIPLIER:</span>
                 <span id="m-whatif-squad-val" style="font-weight: 700;">1.00x</span>
               </div>
-              <input type="range" id="m-slider-squad" min="0.7" max="1.3" value="1.0" step="0.05" oninput="updateModalWhatIf()" style="width: 100%;">
+              <input type="range" id="m-slider-squad" min="0.7" max="1.3" value="1.0" step="0.05" aria-label="Squad value multiplier" aria-describedby="m-whatif-squad-val" oninput="updateModalWhatIf()" style="width: 100%;">
             </div>
           </div>
         </div>
@@ -5160,22 +5208,42 @@
     let isSimulating = false;
 
     // Initialize App
+    // Phase 2 theme cycle: System -> Light -> Dark -> System (back-compat with stored light/dark)
+    let themeMode = 'system';
+    function applyThemeMode(mode) {
+      themeMode = (mode === 'light' || mode === 'dark') ? mode : 'system';
+      const isDark = themeMode === 'dark';
+      document.body.classList.toggle('theme-dark', isDark);
+      if (themeMode === 'system') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', themeMode);
+      const labels = {
+        system: { text: 'SYSTEM', footer: 'Theme: System', aria: 'System theme. Switch to Light', icon: '&#9684;' },
+        light: { text: 'LIGHT', footer: 'Theme: Light', aria: 'Light theme. Switch to Dark', icon: '&#9788;' },
+        dark: { text: 'DARK', footer: 'Theme: Dark', aria: 'Dark theme. Switch to System', icon: '&#9790;' }
+      };
+      const L = labels[themeMode];
+      [['cockpit-theme-icon','cockpit-theme-text'],['site-theme-icon','site-theme-text']].forEach(function(pair){
+        const ic = document.getElementById(pair[0]); const tx = document.getElementById(pair[1]);
+        if (ic) ic.innerHTML = L.icon;
+        if (tx) tx.textContent = L.text;
+      });
+      const ft = document.getElementById('footer-theme-text'); if (ft) ft.textContent = L.footer;
+      ['btn-site-theme-toggle','btn-theme-toggle','btn-footer-theme-toggle'].forEach(function(id){
+        const b = document.getElementById(id); if (b) b.setAttribute('aria-label', L.aria);
+      });
+    }
     function toggleCockpitTheme() {
-      const isDark = document.body.classList.toggle('theme-dark');
-      const icon = document.getElementById('cockpit-theme-icon');
-      const text = document.getElementById('cockpit-theme-text');
-      if (icon) icon.innerHTML = isDark ? '&#9790;' : '&#9788;';
-      if (text) text.textContent = isDark ? 'NIGHT EXHIBITION' : 'LIGHT POSTER';
-      try { localStorage.setItem('football_theme_mode', isDark ? 'dark' : 'light'); localStorage.setItem('cockpit_theme', isDark ? 'dark' : 'light'); } catch {}
+      const next = themeMode === 'system' ? 'light' : (themeMode === 'light' ? 'dark' : 'system');
+      applyThemeMode(next);
+      try { localStorage.setItem('football_theme_mode', next); localStorage.setItem('cockpit_theme', next); } catch {}
     }
 
     function initApp() {
       try {
         const savedTheme = localStorage.getItem('football_theme_mode') || localStorage.getItem('cockpit_theme');
-        if (savedTheme === 'dark') {
-          toggleCockpitTheme();
-        }
-      } catch {}
+        if (savedTheme === 'dark' || savedTheme === 'light') applyThemeMode(savedTheme);
+        else applyThemeMode('system');
+      } catch { applyThemeMode('system'); }
 
       // Handle Hash Routing (#ucl, #laliga, #worldcup)
       let initialComp = 'worldcup';
@@ -5526,7 +5594,10 @@
         tile.style.minWidth = '340px';
         tile.style.maxWidth = '460px';
       }
+      tile.tabIndex = 0;
+      tile.setAttribute('role', 'button');
       tile.onclick = () => openMatchModal(m);
+      tile.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMatchModal(m); } };
 
       const teamH = m.h || 'TBD';
       const teamA = m.a || 'TBD';
@@ -5702,7 +5773,7 @@
                 const isHWin = m.sH !== '—' && m.sA !== '—' && parseInt(m.sH) > parseInt(m.sA);
                 const isAWin = m.sH !== '—' && m.sA !== '—' && parseInt(m.sA) > parseInt(m.sH);
                 matchRowsHtml += `
-                  <div class="md-row" onclick="openMatchModal({h: '${hEsc}', a: '${aEsc}', sH: '${m.sH}', sA: '${m.sA}', fact: ${m.fact}, eloH: ${m.eloH}, eloA: ${m.eloA}, xgH: ${m.xgH}, xgA: ${m.xgA}})" style="display:flex; justify-content:space-between; align-items:center; padding:7px 10px; border-bottom:1px solid var(--poster-border); cursor:pointer; font-size:12px;">
+                  <div class="md-row" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" onclick="openMatchModal({h: '${hEsc}', a: '${aEsc}', sH: '${m.sH}', sA: '${m.sA}', fact: ${m.fact}, eloH: ${m.eloH}, eloA: ${m.eloA}, xgH: ${m.xgH}, xgA: ${m.xgA}})" style="display:flex; justify-content:space-between; align-items:center; padding:7px 10px; border-bottom:1px solid var(--poster-border); cursor:pointer; font-size:12px;">
                     <span style="flex:1; text-align:right; ${isHWin ? 'font-weight:700; color:var(--poster-accent);' : 'font-weight:500;'}">${m.h}</span>
                     <span style="margin:0 10px; font-weight:800; font-family:var(--font-mono); min-width:44px; text-align:center; color:var(--poster-accent); background:var(--poster-surface-subtle); padding:2px 6px; border-radius:3px;">${m.sH} – ${m.sA}</span>
                     <span style="flex:1; ${isAWin ? 'font-weight:700; color:var(--poster-accent);' : 'font-weight:500;'}">${m.a}</span>
@@ -5784,7 +5855,7 @@
               const isAWin = m.fact && m.sH !== '—' && m.sA !== '—' && parseInt(m.sA) > parseInt(m.sH);
               const scoreDisplay = m.fact ? `${m.sH} – ${m.sA}` : 'VS';
               mRows += `
-                <div class="md-row" onclick="openMatchModal({h: '${hEsc}', a: '${aEsc}', sH: '${m.sH}', sA: '${m.sA}', fact: ${m.fact}, eloH: ${m.eloH}, eloA: ${m.eloA}, xgH: ${m.xgH}, xgA: ${m.xgA}})" style="display:flex; justify-content:space-between; align-items:center; padding:7px 10px; border-bottom:1px solid var(--poster-border); cursor:pointer; font-size:12px;">
+                <div class="md-row" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" onclick="openMatchModal({h: '${hEsc}', a: '${aEsc}', sH: '${m.sH}', sA: '${m.sA}', fact: ${m.fact}, eloH: ${m.eloH}, eloA: ${m.eloA}, xgH: ${m.xgH}, xgA: ${m.xgA}})" style="display:flex; justify-content:space-between; align-items:center; padding:7px 10px; border-bottom:1px solid var(--poster-border); cursor:pointer; font-size:12px;">
                   <span style="flex:1; text-align:right; ${isHWin ? 'font-weight:700; color:var(--poster-accent);' : 'font-weight:500;'}">${m.h}</span>
                   <span style="margin:0 10px; font-weight:800; font-family:var(--font-mono); min-width:44px; text-align:center; color:var(--poster-accent); background:var(--poster-surface-subtle); padding:2px 6px; border-radius:3px; font-size:${m.fact ? '12px' : '10px'};">${scoreDisplay}</span>
                   <span style="flex:1; ${isAWin ? 'font-weight:700; color:var(--poster-accent);' : 'font-weight:500;'}">${m.a}</span>
@@ -5869,7 +5940,7 @@
               const isAWin = m.fact && m.sH !== '—' && m.sA !== '—' && parseInt(m.sA) > parseInt(m.sH);
               const scoreDisplay = m.fact ? `${m.sH} – ${m.sA}` : 'VS';
               mRows += `
-                <div class="md-row" onclick="openMatchModal({h: '${hEsc}', a: '${aEsc}', sH: '${m.sH}', sA: '${m.sA}', fact: ${m.fact}, eloH: ${m.eloH}, eloA: ${m.eloA}, xgH: ${m.xgH}, xgA: ${m.xgA}})" style="display:flex; justify-content:space-between; align-items:center; padding:7px 10px; border-bottom:1px solid var(--poster-border); cursor:pointer; font-size:12px;">
+                <div class="md-row" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" onclick="openMatchModal({h: '${hEsc}', a: '${aEsc}', sH: '${m.sH}', sA: '${m.sA}', fact: ${m.fact}, eloH: ${m.eloH}, eloA: ${m.eloA}, xgH: ${m.xgH}, xgA: ${m.xgA}})" style="display:flex; justify-content:space-between; align-items:center; padding:7px 10px; border-bottom:1px solid var(--poster-border); cursor:pointer; font-size:12px;">
                   <span style="flex:1; text-align:right; ${isHWin ? 'font-weight:700; color:var(--poster-accent);' : 'font-weight:500;'}">${m.h}</span>
                   <span style="margin:0 10px; font-weight:800; font-family:var(--font-mono); min-width:44px; text-align:center; color:var(--poster-accent); background:var(--poster-surface-subtle); padding:2px 6px; border-radius:3px; font-size:${m.fact ? '12px' : '10px'};">${scoreDisplay}</span>
                   <span style="flex:1; ${isAWin ? 'font-weight:700; color:var(--poster-accent);' : 'font-weight:500;'}">${m.a}</span>
@@ -5914,6 +5985,7 @@
       }
       data.progression.forEach((row, i) => {
         const tr = document.createElement('tr');
+        if (i === 0) tr.className = 'is-active';
         tr.innerHTML = `
           <td style="font-family: var(--font-mono);">${i + 1}</td>
           <td><b>${row.team}</b></td>
@@ -6506,8 +6578,28 @@
       }
     }
 
+    // Phase 3: modal focus/escape/scroll-lock helpers (backdrop .show mechanism unchanged)
+    let _modalInvoker = null, _modalPrevOverflow = '';
+    function _modalFocusables() {
+      const win = document.querySelector('.modal-window-swiss');
+      if (!win) return [];
+      return Array.from(win.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter(el => !el.disabled && el.offsetParent !== null);
+    }
+    function _modalKeydown(e) {
+      if (e.key === 'Escape') { e.preventDefault(); closeMatchModal(); return; }
+      if (e.key !== 'Tab') return;
+      const f = _modalFocusables();
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
     // Open Match Modal (The Crucible)
     function openMatchModal(m) {
+      _modalInvoker = document.activeElement;
+      _modalPrevOverflow = document.body.style.overflow || '';
+      document.body.style.overflow = 'hidden';
+      document.addEventListener('keydown', _modalKeydown, true);
       activeModalMatch = m;
       document.getElementById('m-home-name').textContent = m.h;
       document.getElementById('m-away-name').textContent = m.a;
@@ -6526,10 +6618,16 @@
 
       computeModalProbabilities(m.eloH || 1980, m.eloA || 1950, m.xgH || 1.6, m.xgA || 1.3);
       document.getElementById('match-modal-backdrop').classList.add('show');
+      const _closeBtn = document.querySelector('.btn-modal-close');
+      if (_closeBtn) _closeBtn.focus();
     }
 
     function closeMatchModal() {
       document.getElementById('match-modal-backdrop').classList.remove('show');
+      document.removeEventListener('keydown', _modalKeydown, true);
+      document.body.style.overflow = _modalPrevOverflow;
+      if (_modalInvoker && typeof _modalInvoker.focus === 'function') _modalInvoker.focus();
+      _modalInvoker = null;
     }
 
     function closeMatchModalOnBackdrop(e) {
@@ -6642,7 +6740,7 @@
             document.body.removeChild(ta);
           }
           const prev = btn.textContent;
-          btn.textContent = "COPIED";
+          btn.textContent = "Copied";
           btn.classList.add("copied");
           setTimeout(() => {
             btn.textContent = prev;
@@ -6651,6 +6749,28 @@
         });
       });
     });
+  </script>
+
+  <script>
+    // Phase 4: one-shot section reveals. Content defaults to visible in CSS;
+    // the hidden start-state exists only under html.js-reveal, added here.
+    // Reduced-motion (or no observer support) never enters the hidden state.
+    (function () {
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced || !("IntersectionObserver" in window)) return;
+      var targets = document.querySelectorAll(".reveal");
+      if (!targets.length) return;
+      document.documentElement.classList.add("js-reveal");
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: "0px 0px -10% 0px", threshold: 0 });
+      targets.forEach(function (el) { observer.observe(el); });
+    })();
   </script>
 
 </body>
