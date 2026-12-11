@@ -1007,6 +1007,258 @@
       "team_b": "Inter",
       "home_score": 0,
       "away_score": 2
+    },
+    {
+      "match_id": "gen-936c477c568267f7",
+      "team_a": "Arsenal",
+      "team_b": "Borussia Dortmund",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "gen-1e9bd8125da5ff31",
+      "team_a": "Manchester City",
+      "team_b": "Napoli",
+      "home_score": 2,
+      "away_score": 2
+    },
+    {
+      "match_id": "gen-baefc7ab921bb8fb",
+      "team_a": "RB Leipzig",
+      "team_b": "Lens",
+      "home_score": 3,
+      "away_score": 1
+    },
+    {
+      "match_id": "gen-3d06fa5c823f86f3",
+      "team_a": "Feyenoord",
+      "team_b": "Porto",
+      "home_score": 0,
+      "away_score": 1
+    },
+    {
+      "match_id": "gen-4a6bb35d8682e776",
+      "team_a": "Bodø/Glimt",
+      "team_b": "LASK",
+      "home_score": 1,
+      "away_score": 0
+    },
+    {
+      "match_id": "gen-4f4f7a4d174ab691",
+      "team_a": "Real Madrid",
+      "team_b": "PSV Eindhoven",
+      "home_score": 5,
+      "away_score": 1
+    },
+    {
+      "match_id": "gen-5cf3e5d07ce01ae9",
+      "team_a": "Galatasaray",
+      "team_b": "Aston Villa",
+      "home_score": 1,
+      "away_score": 0
+    },
+    {
+      "match_id": "gen-da38ca0ccdaa8d94",
+      "team_a": "Slovan Bratislava",
+      "team_b": "Real Betis",
+      "home_score": 0,
+      "away_score": 2
+    },
+    {
+      "match_id": "gen-c73310241184336f",
+      "team_a": "Como",
+      "team_b": "AEK Athens",
+      "home_score": 1,
+      "away_score": 0
+    },
+    {
+      "match_id": "gen-35f6d524798ed684",
+      "team_a": "Lille",
+      "team_b": "Bayern Munich",
+      "home_score": 2,
+      "away_score": 1
+    },
+    {
+      "match_id": "gen-6f8b3c33d32c4ecc",
+      "team_a": "Paris Saint-Germain",
+      "team_b": "Roma",
+      "home_score": 2,
+      "away_score": 2
+    },
+    {
+      "match_id": "gen-b3ad40b47ffd40ce",
+      "team_a": "Sporting CP",
+      "team_b": "Manchester United",
+      "home_score": 2,
+      "away_score": 2
+    },
+    {
+      "match_id": "gen-fa7cd3d340f83e3d",
+      "team_a": "Inter Milan",
+      "team_b": "VfB Stuttgart",
+      "home_score": 2,
+      "away_score": 0
+    },
+    {
+      "match_id": "gen-7e2c99531058328d",
+      "team_a": "Atlético Madrid",
+      "team_b": "Viking",
+      "home_score": 2,
+      "away_score": 0
+    },
+    {
+      "match_id": "gen-3899e1001f00126e",
+      "team_a": "Shakhtar Donetsk",
+      "team_b": "Fenerbahçe",
+      "home_score": 0,
+      "away_score": 1
+    },
+    {
+      "match_id": "gen-4032eafbf5f04514",
+      "team_a": "Slavia Prague",
+      "team_b": "Villarreal",
+      "home_score": 0,
+      "away_score": 1
+    },
+    {
+      "match_id": "gen-dbec2df197f0d93f",
+      "team_a": "Club Brugge",
+      "team_b": "Liverpool",
+      "home_score": 0,
+      "away_score": 3
+    },
+    {
+      "match_id": "gen-42005b013414044b",
+      "team_a": "Sabah",
+      "team_b": "Barcelona",
+      "home_score": 1,
+      "away_score": 4
+    },
+    {
+      "match_id": "gen-a79e1996a933b52f",
+      "team_a": "Manchester United",
+      "team_b": "RB Leipzig",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "gen-2c8bb42e3a85a749",
+      "team_a": "Aston Villa",
+      "team_b": "Paris Saint-Germain",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "gen-924fd566f62d07b4",
+      "team_a": "Bayern Munich",
+      "team_b": "Slavia Prague",
+      "home_score": 3,
+      "away_score": 5
+    },
+    {
+      "match_id": "gen-3d8b1400bfe44f72",
+      "team_a": "Napoli",
+      "team_b": "Club Brugge",
+      "home_score": 2,
+      "away_score": 1
+    },
+    {
+      "match_id": "gen-04d3bae5486d298e",
+      "team_a": "Roma",
+      "team_b": "Sporting CP",
+      "home_score": 0,
+      "away_score": 0
+    },
+    {
+      "match_id": "gen-954f9d19de046558",
+      "team_a": "Barcelona",
+      "team_b": "Manchester City",
+      "home_score": 2,
+      "away_score": 1
+    },
+    {
+      "match_id": "gen-5ef28c53db74e742",
+      "team_a": "Villarreal",
+      "team_b": "Sabah",
+      "home_score": 4,
+      "away_score": 2
+    },
+    {
+      "match_id": "gen-de60fbee8e3531b6",
+      "team_a": "AEK Athens",
+      "team_b": "Galatasaray",
+      "home_score": 3,
+      "away_score": 3
+    },
+    {
+      "match_id": "gen-1a17007c89eb7177",
+      "team_a": "Viking",
+      "team_b": "Feyenoord",
+      "home_score": 3,
+      "away_score": 2
+    },
+    {
+      "match_id": "gen-8e78a664f82ace2c",
+      "team_a": "Liverpool",
+      "team_b": "Porto",
+      "home_score": 1,
+      "away_score": 2
+    },
+    {
+      "match_id": "gen-3100368fcd272251",
+      "team_a": "Arsenal",
+      "team_b": "Real Madrid",
+      "home_score": 2,
+      "away_score": 4
+    },
+    {
+      "match_id": "gen-13907eab5aeb82e1",
+      "team_a": "Lens",
+      "team_b": "Bodø/Glimt",
+      "home_score": 4,
+      "away_score": 0
+    },
+    {
+      "match_id": "gen-07ee1c037fac7ea8",
+      "team_a": "Borussia Dortmund",
+      "team_b": "Inter Milan",
+      "home_score": 2,
+      "away_score": 1
+    },
+    {
+      "match_id": "gen-1dfc8a8991ad890e",
+      "team_a": "VfB Stuttgart",
+      "team_b": "Lille",
+      "home_score": 0,
+      "away_score": 1
+    },
+    {
+      "match_id": "gen-cff9bc9f2072d1e9",
+      "team_a": "PSV Eindhoven",
+      "team_b": "Atlético Madrid",
+      "home_score": 1,
+      "away_score": 1
+    },
+    {
+      "match_id": "gen-0d13d951a8e3200d",
+      "team_a": "Real Betis",
+      "team_b": "Como",
+      "home_score": 0,
+      "away_score": 0
+    },
+    {
+      "match_id": "gen-292ccc2bbd2efc21",
+      "team_a": "Slovan Bratislava",
+      "team_b": "Shakhtar Donetsk",
+      "home_score": 0,
+      "away_score": 3
+    },
+    {
+      "match_id": "gen-a6976b690cdbf0be",
+      "team_a": "LASK",
+      "team_b": "Fenerbahçe",
+      "home_score": 2,
+      "away_score": 2
     }
   ],
   "meta": {
